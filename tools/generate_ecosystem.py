@@ -39,7 +39,9 @@ MODULES = [
         "note": (
             "The core of the ecosystem. Every other module depends on it, and "
             "none reimplements its rules. `synesis compile` validates a project; "
-            "`synesis export` runs the `EXPORT` blocks of the `.synp`."
+            "`synesis export` runs the `EXPORT` blocks of the `.synp`. In Python, "
+            "`synesis.read_project(path).load()` compiles a project in memory with "
+            "the same rules as `synesis compile`."
         ),
     },
     {
@@ -66,7 +68,12 @@ MODULES = [
             "The template defines the fields and their constraints; nothing is "
             "fixed in code. The quality of the result depends on what you write "
             "in `GUIDELINES`. The coder reads the `.env` of the project folder "
-            "(model, keys, `SYNESIS_CODER_LANGUAGE`)."
+            "(model, keys, `SYNESIS_CODER_LANGUAGE`). It reads the project files "
+            "as `synesis compile` does: a missing or unreadable INCLUDE, or an "
+            "invalid template, stops it. The concepts already used reach the model "
+            "as an internal codebook (`SYNESIS_CODER_CODEBOOK=0` turns it off). "
+            "Agents can drive it through `synesis-coder mcp` or the `--json` "
+            "outputs, whose schemas `synesis-coder schema` prints."
         ),
     },
     {

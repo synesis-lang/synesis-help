@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synesis-help"
-version = "0.4.0"
+version = "0.4.1"
 description = "Guia de referência rápida da linguagem Synesis, no espírito dos Norton Guides"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -32,7 +32,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "synesis>=0.16.0",
+    "synesis>=0.17.0",
     "textual>=3.0",
 ]
 

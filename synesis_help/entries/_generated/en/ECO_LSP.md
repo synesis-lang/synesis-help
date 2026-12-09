@@ -22,7 +22,7 @@ Not run by hand: the editor starts it. Install it and the VS Code extension find
 ## Usage
 
 ```text
-SYNESIS LANGUAGE SERVER (v0.25.0) | Core (v0.16.0)
+SYNESIS LANGUAGE SERVER (v0.25.0) | Core (v0.17.0)
 Language server for knowledge engineering.
 
 Registered Capabilities:

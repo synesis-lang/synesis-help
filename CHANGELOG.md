@@ -11,6 +11,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-09
+
+Entries regenerated for **synesis 0.17.0** and **synesis-coder 0.16.0**.
+
+### Changed
+
+- `ECO_SYNESIS`: mentions `synesis.read_project(path).load()`, the in-memory
+  compilation with the same rules as `synesis compile`.
+- `ECO_CODER`: the new commands `mcp` (MCP server over stdio) and `schema`
+  (JSON Schemas of the published outputs), the batch flags `--json`,
+  `--budget-tokens`/`--budget-cost` and `--verify`, the internal codebook
+  (`SYNESIS_CODER_CODEBOOK`) and the project reading shared with the compiler.
+- Diagnostic entries now record `requires_synesis: ">=0.17.0"`; the package
+  requires `synesis>=0.17.0`.
+
 ## [0.4.0] — 2026-11-23
 
 The guide is now **English-only** — 204 entries — and answers agents as well
@@ -430,6 +445,7 @@ Recorded in `synesis-planning/synesis-help/achados_geracao_2026-08-08.md`:
 ---
 
 [0.3.0.dev0]: https://github.com/synesis-lang/synesis-help/compare/v0.2.1...HEAD
+[0.4.1]: https://github.com/synesis-lang/synesis-help/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/synesis-lang/synesis-help/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/synesis-lang/synesis-help/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/synesis-lang/synesis-help/compare/v0.2.0...v0.2.1

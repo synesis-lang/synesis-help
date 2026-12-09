@@ -10,3 +10,4 @@ dist/
 
 # Gerado pelo job `security` do CI (pip-audit) — nunca versionado.
 runtime-requirements.txt
+.gitnexus
