@@ -1,9 +1,13 @@
 # synesis-help
 
-Quick reference guide to the Synesis language, offline and instant, for people
-and for agents. Inspired by the
-[Norton Guides](https://harbour.github.io/ng/c52g01b/menu.html) of the Clipper
-ecosystem: syntax, description, example, see also.
+**The Synesis language reference, offline, for people and AI agents.**
+
+[Synesis](https://synesis-lang.org) is an open declarative language for knowledge produced by people or by AI: you declare your project's rules, and the compiler checks every representation against them and produces traceable structures for analysis, graphs and AI applications.
+
+synesis-help answers "how do I write this?" without a browser: every keyword, field type and
+diagnostic with syntax, description, example and see-also, in the terminal for people and as JSON
+for agents. Inspired by the [Norton Guides](https://harbour.github.io/ng/c52g01b/menu.html) of the
+Clipper ecosystem.
 
 **Version 0.4.0**: English-only content, a JSON contract for agents, and case
 studies. See [CHANGELOG.md](CHANGELOG.md).
@@ -134,6 +138,23 @@ The index (`guide.db`) is not versioned: it is built on first run, or by
 Depends on [`synesis`](https://github.com/synesis-lang/synesis) and imports
 `synesis.language_info` and `synesis.ast.results` as the derived source of
 truth.
+
+## Synesis ecosystem
+
+| Module | Role | Repository |
+|---|---|---|
+| Compiler | Validates a project against its template and exports the knowledge | [synesis](https://github.com/synesis-lang/synesis) |
+| Coder | Method-guided AI extraction; agents drive it over MCP | [synesis-coder](https://github.com/synesis-lang/synesis-coder) |
+| Skill | The assistant: teaches the language and runs a project with you, in Claude or OpenCode | [synesis-skill](https://github.com/synesis-lang/synesis-skill) |
+| Graph | Materializes the knowledge in graph databases for queries, metrics and AI agents | [synesis-graph](https://github.com/synesis-lang/synesis-graph) |
+| Explorer | VS Code extension: editing, validation, conceptual navigation, relation views | [synesis-vscode](https://github.com/synesis-lang/synesis-vscode) |
+| LSP | Language server: the compiler's diagnostics in any editor | [synesis-lsp](https://github.com/synesis-lang/synesis-lsp) |
+| **Help** ← you are here | Offline language reference for people and agents | [synesis-help](https://github.com/synesis-lang/synesis-help) |
+| Zotero | Sources, highlights and notes enter the project | [zotero-synesis-export](https://github.com/synesis-lang/zotero-synesis-export) |
+
+Website: [synesis-lang.org](https://synesis-lang.org) · Documentation: [English](https://synesis-lang.org/en/) · [Português](https://synesis-lang.org/pt/) · Examples: [case-studies](https://github.com/synesis-lang/case-studies)
+
+---
 
 ## License
 
