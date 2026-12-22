@@ -11,6 +11,29 @@ e o projeto adota [Versionamento Semântico](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-21
+
+Verbetes regenerados para o **synesis 0.19.0** e o **synesis-coder 0.17.0** — 208 verbetes.
+
+### Adicionado
+
+- `SYNESIS_E300`: campo declarado `ON BIBLIOGRAPHY` ou `ON DATASET` escrito num
+  bloco `SOURCE` (SEP-0005).
+- `SYNESIS_I168`, `SYNESIS_E169`, `SYNESIS_E170`: validação entre fases de
+  anotação, `compile --until-phase` (SEP-0003, synesis 0.18.0).
+
+### Alterado
+
+- `MOD_ON_BIBLIOGRAPHY` e `BLOCK_SOURCE`: um campo externo nunca é escrito no bloco
+  `SOURCE`, nem com o valor que tem fora (`SYNESIS_E300`); o valor se altera na
+  entrada do `.bib` ou no registro.
+- `ECO_SYNESIS`, `ECO_CODER` e `ECO_LSP` registram o synesis 0.19.0, o
+  synesis-coder 0.17.0 e o synesis-lsp 0.25.1 (a versão anterior registrava o
+  synesis-lsp 0.25.0).
+- Os verbetes de diagnóstico registram `requires_synesis: ">=0.19.0"`; o pacote
+  exige `synesis>=0.19.0`.
+
+
 ## [0.4.1] — 2026-12-09
 
 Verbetes regenerados para o **synesis 0.17.0** e o **synesis-coder 0.16.0**.
@@ -485,6 +508,7 @@ Registrados em `synesis-planning/synesis-help/achados_geracao_2026-08-08.md`:
 ---
 
 [0.3.0.dev0]: https://github.com/synesis-lang/synesis-help/compare/v0.2.1...HEAD
+[0.5.0]: https://github.com/synesis-lang/synesis-help/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/synesis-lang/synesis-help/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/synesis-lang/synesis-help/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/synesis-lang/synesis-help/compare/v0.2.1...v0.3.0

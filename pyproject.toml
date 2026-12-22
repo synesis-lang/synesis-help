@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synesis-help"
-version = "0.4.1"
+version = "0.5.0"
 description = "Offline quick reference for the Synesis language, for people and AI agents (text and JSON)"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -32,7 +32,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    "synesis>=0.17.0",
+    "synesis>=0.19.0",
     "textual>=3.0",
 ]
 

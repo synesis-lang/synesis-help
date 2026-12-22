@@ -54,6 +54,9 @@ not a file name. The files come from `INCLUDE DATASET "records/"` in the
 
 - Value missing in the `.bib`: `SYNESIS_E079`.
 - Value missing in the dataset: `SYNESIS_E085`.
+- The field is never written in the `SOURCE` block, not even with the same value as
+  outside: a line for it there is `SYNESIS_E300` (SEP-0005). To change the value,
+  edit the `.bib` entry or the record.
 - The records must be declared with `INCLUDE DATASET` (file, folder or glob).
 - A `SCOPE SOURCE` field with `IDENTIFIES` and `ON DATASET` is the key: the
   value at that path of the record must equal the bibref of the `SOURCE`.
@@ -67,4 +70,4 @@ not a file name. The files come from `INCLUDE DATASET "records/"` in the
 ## See also
 
 `BLOCK_SOURCE`, `MOD_INCLUDE`, `MOD_IDENTIFIES`, `CASE_NEWS_FRAMING`,
-`CASE_PASSAGE_LEXICON`, `SYNESIS_E079`, `SYNESIS_E085`
+`CASE_PASSAGE_LEXICON`, `SYNESIS_E079`, `SYNESIS_E085`, `SYNESIS_E300`

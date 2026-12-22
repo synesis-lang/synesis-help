@@ -9,7 +9,7 @@ the compiler. Agents translate for the researcher when needed.
 
 from __future__ import annotations
 
-__version__ = "0.4.1"
+__version__ = "0.5.0"
 
 AUTHOR = "Christian Maciel De Britto"
 YEAR = "2026"

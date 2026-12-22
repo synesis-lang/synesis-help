@@ -11,6 +11,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-21
+
+Entries regenerated for **synesis 0.19.0** and **synesis-coder 0.17.0** — 208 entries.
+
+### Added
+
+- `SYNESIS_E300`: a field declared `ON BIBLIOGRAPHY` or `ON DATASET` written in a
+  `SOURCE` block (SEP-0005).
+- `SYNESIS_I168`, `SYNESIS_E169`, `SYNESIS_E170`: validation between annotation
+  phases, `compile --until-phase` (SEP-0003, synesis 0.18.0).
+
+### Changed
+
+- `MOD_ON_BIBLIOGRAPHY` and `BLOCK_SOURCE`: an external field is never written in
+  the `SOURCE` block, not even with the value it has outside (`SYNESIS_E300`); the
+  value is changed in the `.bib` entry or the record.
+- `ECO_SYNESIS`, `ECO_CODER` and `ECO_LSP` record synesis 0.19.0, synesis-coder
+  0.17.0 and synesis-lsp 0.25.1 (the previous release recorded synesis-lsp 0.25.0).
+- Diagnostic entries now record `requires_synesis: ">=0.19.0"`; the package
+  requires `synesis>=0.19.0`.
+
+
 ## [0.4.1] — 2026-12-09
 
 Entries regenerated for **synesis 0.17.0** and **synesis-coder 0.16.0**.
@@ -445,6 +467,7 @@ Recorded in `synesis-planning/synesis-help/achados_geracao_2026-08-08.md`:
 ---
 
 [0.3.0.dev0]: https://github.com/synesis-lang/synesis-help/compare/v0.2.1...HEAD
+[0.5.0]: https://github.com/synesis-lang/synesis-help/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/synesis-lang/synesis-help/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/synesis-lang/synesis-help/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/synesis-lang/synesis-help/compare/v0.2.1...v0.3.0

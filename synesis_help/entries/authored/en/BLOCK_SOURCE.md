@@ -51,8 +51,9 @@ once per source keeps them out of every ITEM.
 - A `SOURCE` without any `ITEM` raises a warning (`SYNESIS_E003`): a source
   registered and never analysed is usually an oversight.
 - Fields marked `ON BIBLIOGRAPHY` take their value from the `.bib`; if it is
-  missing there, the compiler warns (`SYNESIS_E079`). Fields marked
-  `ON DATASET` take it from the TOML record.
+  missing there, the compiler reports it (`SYNESIS_E079`). Fields marked
+  `ON DATASET` take it from the TOML record (`SYNESIS_E085`). Neither is ever
+  written in the `SOURCE` block (`SYNESIS_E300`).
 
 ## Particularity
 
