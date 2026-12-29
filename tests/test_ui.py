@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from time import monotonic
 
 import pytest
 from textual.widgets import Static
@@ -234,6 +235,33 @@ async def _open(app, pilot, entry_id: str) -> None:
     await pilot.pause()
 
 
+async def _links_at_end(app, pilot, timeout: float = 10.0) -> list[tuple[int, int, str]]:
+    """Rola até o fim do verbete e devolve `(x, y, cor)` de cada referência.
+
+    `scroll_end` só agenda a rolagem para depois do próximo redesenho, e uma
+    única `pause()` não garante que ela já aconteceu: em máquina lenta a tela
+    ainda mostrava o topo. Por isso espera a condição, com prazo.
+    """
+    content = app.query_one("#content")
+    deadline = monotonic() + timeout
+    while True:
+        content.scroll_end(animate=False)
+        await pilot.pause(0.02)
+        links = []
+        for y, strip in enumerate(
+            app.screen._compositor.render_strips(app.screen.size)
+        ):
+            x = 0
+            for segment in strip._segments:
+                meta = getattr(segment.style, "meta", None)
+                if meta and meta.get("@click"):
+                    links.append((x, y, segment.style.color.triplet.hex.lower()))
+                x += len(segment.text)
+        at_end = content.scroll_y >= content.max_scroll_y
+        if (links and at_end) or monotonic() > deadline:
+            return links
+
+
 @pytest.mark.asyncio
 async def test_navigation(db: Path) -> None:
     app = GuideApp(db)
@@ -299,24 +327,11 @@ async def test_cross_references_are_actionable(db: Path) -> None:
         assert app.current == origin
 
         # Clique sobre a referência renderizada: rola até "Ver também".
-        app.query_one("#content").scroll_end(animate=False)
-        await pilot.pause()
-
+        links = await _links_at_end(app, pilot)
+        assert links, "nenhuma referência clicável na tela"
+        x, y, _color = links[0]
         body = app.query_one("#body", Static)
-        spot = None
-        for y, strip in enumerate(
-            app.screen._compositor.render_strips(app.screen.size)
-        ):
-            x = 0
-            for segment in strip._segments:
-                meta = getattr(segment.style, "meta", None)
-                if meta and meta.get("@click"):
-                    spot = (x + 2 - body.region.x, y - body.region.y)
-                    break
-                x += len(segment.text)
-            if spot:
-                break
-        assert spot is not None, "nenhuma referência clicável na tela"
+        spot = (x + 2 - body.region.x, y - body.region.y)
 
         await pilot.click("#body", offset=spot)
         await pilot.pause()
@@ -347,14 +362,7 @@ async def test_palette_encodes_hierarchy(db: Path) -> None:
         assert "ARITY" in by_color.get(C_KEYWORD.lower(), set())
 
         # Referência em azul celeste, não no cinza padrão de link do Textual.
-        app.query_one("#content").scroll_end(animate=False)
-        await pilot.pause()
-        refs = set()
-        for strip in app.screen._compositor.render_strips(app.screen.size):
-            for segment in strip._segments:
-                meta = getattr(segment.style, "meta", None)
-                if meta and meta.get("@click"):
-                    refs.add(segment.style.color.triplet.hex.lower())
+        refs = {color for _x, _y, color in await _links_at_end(app, pilot)}
         assert C_LINK.lower() in refs, refs
 
 
