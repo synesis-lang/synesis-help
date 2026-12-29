@@ -4,7 +4,8 @@ title: "SYNESIS_E147"
 category: diagnostic
 summary: "`concept_a`: USE with several targets ()."
 severity: Error
-see_also: []
+aliases: [UseMultipleTargets]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

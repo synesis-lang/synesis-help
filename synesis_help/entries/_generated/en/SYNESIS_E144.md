@@ -4,7 +4,8 @@ title: "SYNESIS_E144"
 category: diagnostic
 summary: "extraction collides with example (same environment variable)."
 severity: Error
-see_also: []
+aliases: [PhaseNameCollision]
+see_also: [BLOCK_PHASE, REF_ENVIRONMENT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

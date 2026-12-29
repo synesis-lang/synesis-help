@@ -5,6 +5,7 @@ category: block
 summary: "Competency questions: what the structure of the project must be able to answer."
 syntax: "QUESTIONS <id>: <text> [<id>: <text>] END QUESTIONS"
 file: ".synp"
+aliases: [competency questions, research question, research questions]
 see_also: [BLOCK_PROJECT, BLOCK_PHASE, BLOCK_EXPORT, SYNESIS_E091, SYNESIS_E092, SYNESIS_E093]
 source: authored
 order: 75

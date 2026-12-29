@@ -4,6 +4,7 @@ title: "SYNESIS_E149"
 category: diagnostic
 summary: "`concept_a` -> `parent_concept` collapses after USE (parent of itself)."
 severity: Error
+aliases: [HierarchyCollapsedByUse]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

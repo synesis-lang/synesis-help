@@ -4,7 +4,7 @@ title: "CODE"
 category: field_type
 summary: "One or more concepts of the ontology assigned to the unit."
 syntax: FIELD <name> TYPE CODE SCOPE <scope> [...] END FIELD
-see_also: [SYNESIS_E054, SYNESIS_E055, SYNESIS_E056, SYNESIS_E086, TYPE_QUOTATION, TYPE_MEMO, TYPE_CHAIN]
+see_also: [SYNESIS_E033, SYNESIS_E054, SYNESIS_E055, SYNESIS_E056, SYNESIS_E086, SYNESIS_E090, TYPE_QUOTATION, TYPE_MEMO, TYPE_CHAIN]
 source: generated
 order: 20
 requires_synesis: ">=0.19.0"
@@ -40,10 +40,10 @@ END FIELD
 One or more concepts separated by commas:
 
 ```synesis
-code: social cohesion, trust
+code: social_cohesion, trust
 ```
 
-Each concept should have an `ONTOLOGY` block. A missing comma between two concepts is caught by a dedicated detector.
+A concept has no spaces: `social cohesion` is refused with `SYNESIS_E033`, which is also what a forgotten comma produces. Each concept should have an `ONTOLOGY` block; one without it is a warning (`SYNESIS_E090`), not an error.
 
 ## Properties
 
@@ -63,4 +63,4 @@ Each concept should have an `ONTOLOGY` block. A missing comma between two concep
 
 ## See also
 
-`SYNESIS_E054`, `SYNESIS_E055`, `SYNESIS_E056`, `SYNESIS_E086`, `TYPE_QUOTATION`, `TYPE_MEMO`, `TYPE_CHAIN`
+`SYNESIS_E033`, `SYNESIS_E054`, `SYNESIS_E055`, `SYNESIS_E056`, `SYNESIS_E086`, `SYNESIS_E090`, `TYPE_QUOTATION`, `TYPE_MEMO`, `TYPE_CHAIN`

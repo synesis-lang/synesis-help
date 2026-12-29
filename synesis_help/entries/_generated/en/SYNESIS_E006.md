@@ -4,6 +4,7 @@ title: "SYNESIS_E006"
 category: diagnostic
 summary: "Field `field_name` listed in `ITEM FIELDS` but its declared SCOPE is SOURCE."
 severity: Error
+aliases: [FieldScopeListMismatch]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

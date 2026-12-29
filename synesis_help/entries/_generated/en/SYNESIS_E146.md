@@ -4,7 +4,8 @@ title: "SYNESIS_E146"
 category: diagnostic
 summary: "`concept_a` uses `TARGET`, which uses `example`."
 severity: Error
-see_also: []
+aliases: [UseChain]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

@@ -4,6 +4,7 @@ title: "SYNESIS_E016"
 category: diagnostic
 summary: "Bundle (example_a, example_b): missing fields `example_b`."
 severity: Error
+aliases: [MissingBundleField]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

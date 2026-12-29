@@ -4,6 +4,7 @@ title: "SYNESIS_E075"
 category: diagnostic
 summary: "Path `file.syn` points outside the project folder."
 severity: Error
+aliases: [IncludePathEscapesProject]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

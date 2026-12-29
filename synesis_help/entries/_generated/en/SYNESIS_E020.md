@@ -4,6 +4,7 @@ title: "SYNESIS_E020"
 category: diagnostic
 summary: "Required field `field_name` missing in ITEM block."
 severity: Error
+aliases: [MissingRequiredField]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

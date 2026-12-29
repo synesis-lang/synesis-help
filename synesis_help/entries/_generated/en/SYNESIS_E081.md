@@ -4,6 +4,7 @@ title: "SYNESIS_E081"
 category: diagnostic
 summary: "Entity `researcher` with a duplicate owner: `member_a` and `member_b`."
 severity: Error
+aliases: [DuplicateEntityOwner]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

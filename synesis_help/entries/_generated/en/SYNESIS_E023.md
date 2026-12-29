@@ -4,6 +4,7 @@ title: "SYNESIS_E023"
 category: diagnostic
 summary: "Empty ITEM block — no fields."
 severity: Error
+aliases: [EmptyItemBlock]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

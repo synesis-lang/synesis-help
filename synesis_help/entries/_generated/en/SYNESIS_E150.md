@@ -4,6 +4,7 @@ title: "SYNESIS_E150"
 category: diagnostic
 summary: "Unknown ALIAS_LABEL `value`."
 severity: Warning
+aliases: [UnknownAliasLabel]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

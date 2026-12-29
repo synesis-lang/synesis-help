@@ -94,4 +94,4 @@ Batch runs (abstract, document, dataset, critique, refine):
 Run 'synesis-coder COMMAND --help' for options and examples of each mode.
 ```
 
-For the options of a subcommand: `synesis-coder <command> --help`.
+The options of each command have their own entry: `synesis-help lookup "synesis-coder <command>"`.

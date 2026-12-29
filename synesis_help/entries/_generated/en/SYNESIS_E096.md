@@ -4,6 +4,7 @@ title: "SYNESIS_E096"
 category: diagnostic
 summary: "Required property `PROPERTY` is missing."
 severity: Warning
+aliases: [MissingExportProperty]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

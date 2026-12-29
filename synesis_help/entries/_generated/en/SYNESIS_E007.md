@@ -4,6 +4,7 @@ title: "SYNESIS_E007"
 category: diagnostic
 summary: "Chain with 2 element(s), the template requires expected."
 severity: Error
+aliases: [ChainArityViolation]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

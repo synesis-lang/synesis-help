@@ -4,7 +4,8 @@ title: "SYNESIS_E124"
 category: diagnostic
 summary: "Target `TARGET` not accepted in MAP RELATIONS."
 severity: Warning
-see_also: []
+aliases: [MapTargetNotAllowed]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

@@ -4,6 +4,7 @@ title: "SYNESIS_E049"
 category: diagnostic
 summary: "Field `field_name` (ORDERED) without a VALUES block in the template."
 severity: Error
+aliases: [OrderedWithoutValues]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

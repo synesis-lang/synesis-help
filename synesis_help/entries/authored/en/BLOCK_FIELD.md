@@ -32,7 +32,7 @@ FIELD <name> TYPE <type>
     [IDENTIFIES <entity>]
     [REFERS TO <entity>]
     [ROLE <family> [<species>]]
-    [CONTEXT FROM DATASET <section>]
+    [CONTEXT FROM DATASET "<section>"]
     [GUIDELINES ... END GUIDELINES]
 END FIELD
 ```

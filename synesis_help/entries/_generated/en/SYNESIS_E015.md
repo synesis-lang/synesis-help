@@ -4,6 +4,7 @@ title: "SYNESIS_E015"
 category: diagnostic
 summary: "Concept `concept_a` contains spaces. Suggested fix -> `concept_a`."
 severity: Error
+aliases: [ConceptWithSpaces]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

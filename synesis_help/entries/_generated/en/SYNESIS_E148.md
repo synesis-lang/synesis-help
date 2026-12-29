@@ -4,6 +4,7 @@ title: "SYNESIS_E148"
 category: diagnostic
 summary: "`concept_a` is an alias and has other fields ()."
 severity: Error
+aliases: [AliasWithContent]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

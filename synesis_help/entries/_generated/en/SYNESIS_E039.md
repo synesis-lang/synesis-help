@@ -4,6 +4,7 @@ title: "SYNESIS_E039"
 category: diagnostic
 summary: "Field `field_name` listed in `ITEM FIELDS` without a FIELD definition."
 severity: Error
+aliases: [UndefinedFieldInScopeFields]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

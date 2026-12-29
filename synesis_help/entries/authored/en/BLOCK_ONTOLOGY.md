@@ -58,7 +58,8 @@ END ONTOLOGY
 
 `[ ]` optional · `<>` value to replace
 
-The concept name has no spaces. Which fields are accepted comes from
+The concept name has no spaces; upper and lower case are the same concept.
+Which fields are accepted comes from
 `ONTOLOGY FIELDS` in the template.
 
 ## Rules
@@ -68,8 +69,9 @@ The concept name has no spaces. Which fields are accepted comes from
 - Two blocks cannot define the same concept (`SYNESIS_E068`).
 - Identical descriptions in different concepts raise a warning
   (`SYNESIS_W071`): usually a conceptual duplicate.
-- A code used in an `ITEM` without a definition here is an error
-  (`SYNESIS_E004`).
+- A code used in an `ITEM` without a definition here is a warning: one
+  summary line (`SYNESIS_E090`), or one per occurrence with `--check-codes`
+  (`SYNESIS_E004`). `--strict` makes it count as an error.
 - If there is an ontology, the template must declare `ONTOLOGY FIELDS`
   (`SYNESIS_E005`).
 

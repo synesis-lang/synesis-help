@@ -4,6 +4,7 @@ title: "SYNESIS_E026"
 category: diagnostic
 summary: "Decimal value `value` in `field_name` — the field only accepts integers [1..1]."
 severity: Error
+aliases: [DecimalInIntegerScale]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

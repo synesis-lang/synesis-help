@@ -4,7 +4,8 @@ title: "SYNESIS_E151"
 category: diagnostic
 summary: "`old_name` is already a label of `TARGET`."
 severity: Warning
-see_also: []
+aliases: [AliasLabelCollision]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

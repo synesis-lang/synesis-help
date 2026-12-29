@@ -4,6 +4,7 @@ title: "SYNESIS_E065"
 category: diagnostic
 summary: "PROJECT block without a TEMPLATE declaration."
 severity: Error
+aliases: [MissingTemplateDeclaration]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

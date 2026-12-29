@@ -4,7 +4,8 @@ title: "SYNESIS_E008"
 category: diagnostic
 summary: "Chain with named relations in `field_name`, but the template defines no RELATIONS."
 severity: Error
-see_also: []
+aliases: [QualifiedChainWithoutRelations]
+see_also: [TYPE_CHAIN, MOD_RELATIONS]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

@@ -4,6 +4,7 @@ title: "SYNESIS_E033"
 category: diagnostic
 summary: "Identifier `name` contains the invalid character `?`."
 severity: Error
+aliases: [InvalidIdentifierCharacter]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

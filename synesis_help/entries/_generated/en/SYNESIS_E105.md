@@ -4,7 +4,8 @@ title: "SYNESIS_E105"
 category: diagnostic
 summary: "Role `HIERARCHY KIND` not yet available (field `field_name`)."
 severity: Error
-see_also: []
+aliases: [RoleNotAvailable]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

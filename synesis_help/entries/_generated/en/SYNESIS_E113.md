@@ -4,7 +4,8 @@ title: "SYNESIS_E113"
 category: diagnostic
 summary: "`concept_a`: more than one preferred label."
 severity: Error
-see_also: []
+aliases: [MultiplePreferredLabels]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

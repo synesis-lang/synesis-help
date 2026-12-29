@@ -4,6 +4,7 @@ title: "SYNESIS_E013"
 category: diagnostic
 summary: "Chain without the `->` operator: `value`."
 severity: Error
+aliases: [ChainWithoutArrowOperator]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

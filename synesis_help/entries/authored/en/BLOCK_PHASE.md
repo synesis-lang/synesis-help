@@ -5,7 +5,8 @@ category: block
 summary: "Production plan: which fields synesis-coder writes in each phase, and from what."
 syntax: "PHASE <ANNOTATIONS|ONTOLOGY> <name> FIELDS <fields> [INPUT <fields>] [RULES <fields>] [OUTPUT \"<file.syno>\"] END PHASE"
 file: ".synp"
-see_also: [BLOCK_PROJECT, MOD_ROLE, BLOCK_QUESTIONS, ECO_CODER, SYNESIS_E133, SYNESIS_E137, SYNESIS_E139, SYNESIS_E141, SYNESIS_E142]
+aliases: [input, rules, production plan]
+see_also: [BLOCK_PROJECT, MOD_ROLE, BLOCK_QUESTIONS, CLI_CODER_PHASE, CLI_SYNESIS_COMPILE, SYNESIS_I168, SYNESIS_E133, SYNESIS_E137, SYNESIS_E139, SYNESIS_E141, SYNESIS_E142]
 source: authored
 order: 76
 requires_synesis: ">=0.15.0"
@@ -60,6 +61,40 @@ PHASE ONTOLOGY taxonomy
 END PHASE
 ```
 
+## Phases over annotations
+
+`PHASE ANNOTATIONS` splits the coding of the sources themselves:
+
+- **without `INPUT`**, the phase extracts: it reads the source and creates the
+  `ITEM` blocks with its fields only;
+- **with `INPUT`**, it enriches: for each existing `ITEM` it reads the `INPUT`
+  fields and adds its own. It never creates or removes an `ITEM`, and never
+  overwrites a filled field unless `--overwrite`. It finds the `ITEM` by its
+  quotation, so an `ITEM` without one, or two with the same, is refused.
+
+```synesis
+PHASE ANNOTATIONS extraction
+    FIELDS excerpt, code
+END PHASE
+
+PHASE ANNOTATIONS mechanisms
+    FIELDS chain, status
+    INPUT excerpt, code
+END PHASE
+```
+
+```text
+synesis-coder abstract --project project.synp --phase extraction ...
+synesis compile project.synp --until-phase extraction
+synesis-coder phase project.synp mechanisms
+synesis compile project.synp
+```
+
+Between phases, required fields of later ones are still missing.
+`--until-phase <name>` counts them as pending (`SYNESIS_I168`) instead of
+errors and writes only a JSON marked as partial (`SYNESIS_E170`). The last
+compilation, without the option, requires everything.
+
 ## Running it
 
 ```bash
@@ -86,6 +121,7 @@ the `.env` of the project folder.
   (`SYNESIS_E141`).
 - Without `OUTPUT`, the project must have exactly one local `.syno`
   (`SYNESIS_E142`).
+- `--until-phase` with a name that is not a phase: `SYNESIS_E169`.
 
 ## See also
 

@@ -4,7 +4,8 @@ title: "SYNESIS_E097"
 category: diagnostic
 summary: "Repeated property `PROPERTY`."
 severity: Warning
-see_also: []
+aliases: [DuplicateExportProperty]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

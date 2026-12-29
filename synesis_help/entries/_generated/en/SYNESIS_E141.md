@@ -4,6 +4,7 @@ title: "SYNESIS_E141"
 category: diagnostic
 summary: "REQUIRED field `field_name` without a phase."
 severity: Warning
+aliases: [FieldWithoutPhase]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

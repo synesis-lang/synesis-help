@@ -4,7 +4,7 @@ title: "GUIDELINES"
 category: modifier
 summary: "Instructions for filling the field, for human coders and for AI: your coding protocol."
 syntax: "GUIDELINES ... END GUIDELINES"
-see_also: [BLOCK_FIELD, MOD_DESCRIPTION, GUIDE_REVIEW, ECO_CODER]
+see_also: [BLOCK_FIELD, MOD_DESCRIPTION, AGENT_GUIDELINES, GUIDE_REVIEW, ECO_CODER, SYNESIS_E076]
 source: authored
 order: 30
 ---
@@ -44,9 +44,10 @@ END FIELD
   `PART_OF` better than a definition.
 - **No `#` inside `GUIDELINES`.** There a `#` line is not a comment: it reaches
   the AI coder as text. Use `#` only for section titles outside the block.
-- **No language keyword at the start of a line** (`Include`, `Item`, `Source`,
-  `Field`, `End`, `Bundle`...): the parser can alter such lines. Rephrase
-  ("To include..." → "Add...").
+- **No line that starts with "End"** ("End at a full stop", "Ends..."): the
+  parser reads the end of the block there, and the template does not compile
+  (`SYNESIS_E076`). Rephrase ("Stop at..."). Lines that start with other
+  keywords (`Item`, `Source`, `Include`...) are kept as written.
 - **The unit.** Say what one value covers ("one status per chain; chains of
   the same ITEM can have different statuses").
 

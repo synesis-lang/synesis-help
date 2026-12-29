@@ -4,7 +4,8 @@ title: "SYNESIS_E052"
 category: diagnostic
 summary: "Invalid FORMAT in `field_name`: `[0..5]` — use `[min..max]`."
 severity: Error
-see_also: []
+aliases: [InvalidFormatSyntax]
+see_also: [MOD_FORMAT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

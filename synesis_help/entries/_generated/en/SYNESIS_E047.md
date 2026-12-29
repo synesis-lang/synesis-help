@@ -4,6 +4,7 @@ title: "SYNESIS_E047"
 category: diagnostic
 summary: "Field `field_name` (CHAIN) without an ARITY declaration in the template."
 severity: Error
+aliases: [ChainWithoutArity]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

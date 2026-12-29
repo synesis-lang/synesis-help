@@ -4,6 +4,7 @@ title: "SYNESIS_E142"
 category: diagnostic
 summary: "extraction: ambiguous destination (2 eligible .syno files); use OUTPUT."
 severity: Error
+aliases: [AmbiguousPhaseOutput]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

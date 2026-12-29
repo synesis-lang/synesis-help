@@ -4,6 +4,7 @@ title: "SYNESIS_E057"
 category: diagnostic
 summary: "`ITEM FIELDS` block declared more than once in the template."
 severity: Error
+aliases: [DuplicateScopeBlock]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

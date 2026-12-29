@@ -4,6 +4,7 @@ title: "SYNESIS_E014"
 category: diagnostic
 summary: "`name` is ambiguous: both concept and relation in `field_name`."
 severity: Error
+aliases: [ConceptNameMatchesRelation]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

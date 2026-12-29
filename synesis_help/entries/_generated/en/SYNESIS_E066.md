@@ -4,6 +4,7 @@ title: "SYNESIS_E066"
 category: diagnostic
 summary: "Two PROJECT blocks in the same .synp — remove the duplicate."
 severity: Error
+aliases: [DuplicateProjectBlock]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

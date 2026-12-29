@@ -4,6 +4,7 @@ title: "SYNESIS_E116"
 category: diagnostic
 summary: "`concept_a`: label `term` is the name of the concept `example`."
 severity: Error
+aliases: [LabelConflictsWithConcept]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

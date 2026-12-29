@@ -4,6 +4,7 @@ title: "SYNESIS_E090"
 category: diagnostic
 summary: "2 code(s) without a concept in the organizing model (2 occurrence(s)); use --check-codes to list them."
 severity: Warning
+aliases: [UndefinedCodesSummary]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

@@ -7,13 +7,18 @@ entrada da navegacao, e o unico lugar onde o guia inteiro cabe de uma vez.
 
 Uso:
     python tools/generate_index.py
+    python tools/generate_index.py --check    # fail when INDEX.md is outdated (CI)
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from collections import defaultdict
 from pathlib import Path
+
+from synesis_help.index import Entry, read_entries
+from synesis_help.parameters import derived_entries, index_tables
 
 ROOT = Path(__file__).resolve().parent.parent
 ENTRIES = ROOT / "synesis_help" / "entries"
@@ -27,7 +32,10 @@ ORDER = [
     ("modifier", "Modifiers", "Field and project properties."),
     ("linkage", "Linkage", "IDENTIFIES and REFERS TO."),
     ("case_study", "Case studies", "Complete projects adapted from real research."),
+    ("agent", "For AI agents", "How to work with Synesis from an agent: pitfalls and recipes."),
+    ("reference", "Reference", "Writing rules, grammar, exit codes, JSON, variables, APIs."),
     ("ecosystem", "Ecosystem", "The tools around the language."),
+    ("command", "Commands", "Every command of the tools, with its options."),
     ("diagnostic", "Diagnostics", "Every error, warning and notice of the compiler."),
 ]
 
@@ -45,6 +53,10 @@ def parse_frontmatter(text: str) -> dict[str, str]:
 
 
 def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true", help="fail when INDEX.md is outdated")
+    args = ap.parse_args()
+
     by_cat: dict[str, list[dict[str, str]]] = defaultdict(list)
     for md in sorted(ENTRIES.rglob("*.md")):
         fm = parse_frontmatter(md.read_text(encoding="utf-8"))
@@ -82,7 +94,26 @@ def main() -> int:
                 )
         lines.append("")
 
-    OUT.write_text("\n".join(lines), encoding="utf-8")
+    entries = list(read_entries(ENTRIES))
+    parameters = [e for e in derived_entries(entries, Entry) if e.category == "parameter"]
+    lines += ["# Index A–Z", "",
+              f"{len(parameters)} options and variables, plus commands and keywords. Any term",
+              "opens with `synesis-help lookup <term>`.", "",
+              *index_tables(entries, parameters)]
+
+    known = {cat for cat, _title, _blurb in ORDER}
+    unlisted = sorted(set(by_cat) - known)
+    if unlisted:
+        print(f"FAILED: categories missing from ORDER: {', '.join(unlisted)}")
+        return 1
+    content = "\n".join(lines)
+    if args.check:
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != content:
+            print("DRIFT: INDEX.md is outdated (run tools/generate_index.py)")
+            return 1
+        print(f"OK: INDEX.md in sync ({total} entries)")
+        return 0
+    OUT.write_text(content, encoding="utf-8")
     print(f"Index written: {OUT} ({total} entries)")
     return 0
 

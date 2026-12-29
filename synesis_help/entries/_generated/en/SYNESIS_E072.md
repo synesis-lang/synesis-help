@@ -4,7 +4,8 @@ title: "SYNESIS_E072"
 category: diagnostic
 summary: "Entry `@key` in `file.syn` is not valid BibTeX."
 severity: Error
-see_also: []
+aliases: [MalformedBibliographyEntry]
+see_also: [GUIDE_FILES]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

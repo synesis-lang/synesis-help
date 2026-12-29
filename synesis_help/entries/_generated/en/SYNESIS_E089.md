@@ -4,7 +4,8 @@ title: "SYNESIS_E089"
 category: diagnostic
 summary: "Duplicate key `key`: already defined in `a.syn:2`."
 severity: Error
-see_also: []
+aliases: [DuplicateKeyAcrossFiles]
+see_also: [GUIDE_FILES, MOD_ON_BIBLIOGRAPHY]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

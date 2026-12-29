@@ -4,6 +4,7 @@ title: "SYNESIS_E079"
 category: diagnostic
 summary: "Field `field_name` (ON BIBLIOGRAPHY) missing in the .bib entry of `author2024`."
 severity: Error
+aliases: [MissingBibliographyValue]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

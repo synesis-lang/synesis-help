@@ -4,6 +4,7 @@ title: "SYNESIS_E157"
 category: diagnostic
 summary: "OUTPUT and REGISTRY are the same file `path`."
 severity: Error
+aliases: [RegistryIsOutput]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

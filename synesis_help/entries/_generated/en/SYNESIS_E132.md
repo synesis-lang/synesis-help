@@ -4,7 +4,8 @@ title: "SYNESIS_E132"
 category: diagnostic
 summary: "TOPIC spellings merged () -> \"\"."
 severity: Warning
-see_also: []
+aliases: [TopicCaseVariant]
+see_also: [TYPE_TOPIC]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

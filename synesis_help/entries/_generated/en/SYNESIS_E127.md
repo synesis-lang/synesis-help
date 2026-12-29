@@ -4,6 +4,7 @@ title: "SYNESIS_E127"
 category: diagnostic
 summary: "Invalid NAMESPACE `value`."
 severity: Warning
+aliases: [InvalidNamespace]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

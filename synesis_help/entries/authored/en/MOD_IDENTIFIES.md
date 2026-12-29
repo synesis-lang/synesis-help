@@ -4,6 +4,7 @@ title: "IDENTIFIES / REFERS TO"
 category: modifier
 summary: "Links independent projects: a primary key on one side, a foreign key on the other."
 syntax: "IDENTIFIES <entity> | REFERS TO <entity>"
+aliases: [identifies, refers, refers to, to, link projects]
 see_also: [LINKAGE_SCOPES, GUIDE_MULTIPROJECT, BLOCK_SOURCE, SYNESIS_E077, SYNESIS_E078, SYNESIS_E081, SYNESIS_W083, CASE_LINKED_PROFILES]
 source: authored
 order: 80

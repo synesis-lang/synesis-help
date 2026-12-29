@@ -4,7 +4,8 @@ title: "SYNESIS_E126"
 category: diagnostic
 summary: "Invalid MIN_SOURCES `value`."
 severity: Warning
-see_also: []
+aliases: [InvalidMinSources]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

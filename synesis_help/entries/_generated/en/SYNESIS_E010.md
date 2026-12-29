@@ -4,6 +4,7 @@ title: "SYNESIS_E010"
 category: diagnostic
 summary: "Relation `RELATION` not declared in the template."
 severity: Error
+aliases: [InvalidChainRelation]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

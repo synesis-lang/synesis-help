@@ -3,7 +3,8 @@ id: GUIDE_REVIEW
 title: "Reviewing AI annotation"
 category: overview
 summary: "The review pipeline: check anchors, propose, canonicalize and accept corrections without losing data."
-see_also: [ECO_CODER, GUIDE_ECOSYSTEM, MOD_GUIDELINES, GUIDE_FILES, TYPE_CHAIN]
+aliases: [anchoring, hallucination, act pipeline, quality]
+see_also: [CLI_CODER_ANCHOR, CLI_CODER_CRITIQUE, CLI_CODER_INCORPORATE, ECO_CODER, GUIDE_ECOSYSTEM, MOD_GUIDELINES, GUIDE_FILES, TYPE_CHAIN]
 source: authored
 order: 70
 ---
@@ -53,17 +54,20 @@ every quotation in one of three states:
 
 | State | Meaning |
 |---|---|
-| literal | the excerpt occurs exactly as written |
-| anchored | it occurs after normalizing spacing, quotes and case |
+| found | the excerpt occurs in the source, after normalizing details such as spacing and quotation marks |
 | not found | it does not occur: the model rewrote instead of quoting |
+| unverifiable | there is no source text for that reference to compare with |
 
 ```text
 synesis-coder anchor annotations/corpus.syn --project project.synp
-synesis-coder anchor annotations/ --source-dir texts/ --json report.json
+synesis-coder anchor annotations/s1.syn --source-dir texts/ --json report.json
 ```
 
-`--literal` accepts only exact matches; `--strict` exits with code 1 when any
-excerpt is not found, which suits continuous integration. It complements the
+It takes one `.syn` **file** at a time, not a folder. The source is
+`<bibref>.txt` or `.md` in `--source-dir`, or the abstract in the `.bib`.
+`--literal` accepts only exact matches; `--strict` exits with a code other
+than 0 unless **every** excerpt was found, which suits continuous
+integration (unverifiable ones fail too). It complements the
 compiler, which validates enums, ranges, required fields, `BUNDLE` and chain
 relations, but cannot know whether a quotation occurs in the source.
 

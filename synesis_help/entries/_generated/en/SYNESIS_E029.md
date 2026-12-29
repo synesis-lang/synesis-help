@@ -4,7 +4,8 @@ title: "SYNESIS_E029"
 category: diagnostic
 summary: "Invalid value `value` for `field_name` (ordered)."
 severity: Error
-see_also: []
+aliases: [InvalidOrderedValue]
+see_also: [TYPE_ORDERED, MOD_VALUES]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

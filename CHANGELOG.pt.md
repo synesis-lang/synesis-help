@@ -11,6 +11,53 @@ e o projeto adota [Versionamento Semântico](https://semver.org/spec/v2.0.0.html
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-29
+
+Ajuda para agentes, um índice de todos os comandos e parâmetros e a referência que
+faltava — 259 verbetes, mais as opções e variáveis derivadas deles.
+
+### Adicionado
+
+- **Índice de todos os comandos e parâmetros.** `lookup` encontra qualquer opção de
+  qualquer ferramenta (`lookup --budget-tokens`), variável de ambiente, comando
+  (`lookup "synesis compile"`), palavra-chave e propriedade. `INDEX_AZ` lista tudo em
+  ordem alfabética; o guia ganhou a categoria *Parameters A–Z*, e o INDEX.md, a mesma
+  lista.
+- **Comandos** (30 verbetes): cada comando do `synesis`, do `synesis-coder` e do
+  `synesis-graph` com todas as opções, capturadas do `--help`.
+- **Para agentes de IA** (5 verbetes): como trabalhar, armadilhas e receitas para
+  escolher tipos de campo, escrever `GUIDELINES` e corrigir diagnósticos. Cada
+  armadilha tem a forma errada e a correta, e o `tools/check_examples.py` compila as
+  duas.
+- **Referência** (8 verbetes): regras de escrita, gramática (gerada do compilador),
+  códigos de saída, diagnósticos, JSON compilado, API Python, variáveis de ambiente,
+  MCP.
+- `GUIDE_INSTALL`, `GUIDE_PROBLEMS`, `GUIDE_GLOSSARY`; `MOD_ARITY`, `MOD_RELATIONS`,
+  `MOD_VALUES`, `MOD_FORMAT`, `MOD_CONTEXT`.
+- `synesis-help export --llms <pasta>` grava `llms.txt` e `llms-full.txt`.
+- `lookup` aceita o nome da classe de um diagnóstico (`MissingRequiredField`), que é o
+  que o `synesis compile --diagnostics-json` informa. Novo valor `alias` em `match`.
+- As respostas JSON trazem `installed_synesis_version`.
+- Todo diagnóstico aponta para o bloco, modificador ou tipo cuja regra ele aplica.
+
+### Corrigido
+
+- **A atualização mantinha o índice antigo.** Depois de `pip install -U`, o guia
+  continuava respondendo com os verbetes da versão anterior (o 0.5.0 não encontrava
+  `SYNESIS_E300`). O índice agora é refeito quando a versão ou algum verbete muda.
+- O índice é gravado num arquivo temporário e movido para o lugar: comandos iniciados
+  juntos não leem um índice incompleto.
+- `BLOCK_ITEM`, `BLOCK_ONTOLOGY`: código sem bloco `ONTOLOGY` é aviso, não erro.
+- `TYPE_CODE`: o exemplo usava um conceito com espaço, que o compilador recusa.
+- `MOD_GUIDELINES`: só as linhas que começam com "End" são problema.
+- `GUIDE_REVIEW`: os estados do `anchor` são encontrado, não encontrado e não
+  verificável, e ele recebe um arquivo, não uma pasta.
+- `GUIDE_START`: o terminal não mostra o código do problema; diz como achar o verbete.
+- `BLOCK_PHASE`: fases sobre anotações e `--until-phase`.
+- `tools/generate_index.py --check` ignorava a opção e nunca falhava no CI.
+
+
+
 ## [0.5.0] — 2026-12-21
 
 Verbetes regenerados para o **synesis 0.19.0** e o **synesis-coder 0.17.0** — 208 verbetes.
@@ -508,6 +555,7 @@ Registrados em `synesis-planning/synesis-help/achados_geracao_2026-08-08.md`:
 ---
 
 [0.3.0.dev0]: https://github.com/synesis-lang/synesis-help/compare/v0.2.1...HEAD
+[0.6.0]: https://github.com/synesis-lang/synesis-help/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/synesis-lang/synesis-help/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/synesis-lang/synesis-help/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/synesis-lang/synesis-help/compare/v0.3.0...v0.4.0

@@ -35,6 +35,14 @@ FIELD example_date TYPE DATE
 END FIELD
 ```
 
+## Value in the annotation
+
+The compiler stores the date as you write it and does **not** check its form (`3/4/2024` passes). Say the form in `GUIDELINES`; ISO 8601 sorts correctly in every export:
+
+```synesis
+interview_date: 2024-04-03
+```
+
 ## Properties
 
 | Property | Status | Error if violated |

@@ -4,6 +4,7 @@ title: "SYNESIS_E050"
 category: diagnostic
 summary: "Field `field_name` (ENUMERATED) without a VALUES block in the template."
 severity: Error
+aliases: [EnumeratedWithoutValues]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

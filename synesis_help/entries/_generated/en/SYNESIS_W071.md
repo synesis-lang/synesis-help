@@ -4,6 +4,7 @@ title: "SYNESIS_W071"
 category: diagnostic
 summary: "Concepts `concept_a` and `concept_b` have identical descriptions."
 severity: Warning
+aliases: [DuplicateOntologyDescription]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

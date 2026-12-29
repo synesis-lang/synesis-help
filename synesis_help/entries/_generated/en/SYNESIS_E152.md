@@ -4,6 +4,7 @@ title: "SYNESIS_E152"
 category: diagnostic
 summary: "REGISTRY `path` unusable."
 severity: Warning
+aliases: [RegistryNotFound]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

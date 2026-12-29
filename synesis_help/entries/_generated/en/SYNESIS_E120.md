@@ -4,7 +4,8 @@ title: "SYNESIS_E120"
 category: diagnostic
 summary: "`concept_a` has no mention and no mentioned descendant."
 severity: Warning
-see_also: []
+aliases: [UngroundedConcept]
+see_also: [BLOCK_ONTOLOGY]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

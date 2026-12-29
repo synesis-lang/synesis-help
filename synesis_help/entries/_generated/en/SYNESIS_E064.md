@@ -4,6 +4,7 @@ title: "SYNESIS_E064"
 category: diagnostic
 summary: "No .synp found in `project/` — create a PROJECT file."
 severity: Warning
+aliases: [MissingProjectFile, MissingTemplateFile, InvalidProjectFile]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

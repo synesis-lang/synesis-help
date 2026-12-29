@@ -8,7 +8,8 @@ Two audiences, one index:
 
 JSON contract (stable keys) and exit codes: 0 found, 1 not found, 2 usage error.
 Every JSON answer carries `help_version`, `synesis_version` (the compiler the
-generated entries were derived from) and `locale`.
+generated entries were derived from), `installed_synesis_version` (the compiler
+in this environment, "" if absent) and `locale`.
 """
 
 from __future__ import annotations
@@ -16,11 +17,14 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sqlite3
 import sys
+from importlib import metadata
 from pathlib import Path
 from typing import Any
 
-from .index import CATEGORY_LABEL, CATEGORY_ORDER, Entry, Guide, build
+from .index import CATEGORY_LABEL, CATEGORY_ORDER, Entry, Guide, build, fingerprint
+from .llms import export_llms
 from .texts import CREDITS, EPILOG, WRITING_GUIDE, __version__
 
 PKG = Path(__file__).resolve().parent
@@ -40,35 +44,52 @@ def _user_db() -> Path:
 
 
 def _ensure_db() -> Path:
-    """A usable index, built on first run (or rebuilt if it predates the package)."""
-    for candidate in (DB, _user_db()):
-        if candidate.exists() and _current(candidate):
+    """A usable index: built on first run, rebuilt when the entries or the version change."""
+    stamp = fingerprint(ENTRIES, __version__)
+    candidates = (DB, _user_db())
+    for candidate in candidates:
+        if _current(candidate, stamp):
             return candidate
-    try:
-        build(ENTRIES, DB)
-        return DB
-    except (OSError, RuntimeError):
-        fallback = _user_db()
-        build(ENTRIES, fallback)
-        return fallback
+    failure: Exception | None = None
+    for candidate in candidates:
+        try:
+            build(ENTRIES, candidate, __version__)
+            return candidate
+        except (OSError, RuntimeError, sqlite3.Error) as exc:
+            # Read-only install, or another command got there first.
+            if _current(candidate, stamp):
+                return candidate
+            failure = exc
+    raise RuntimeError(f"Could not build the index: {failure}")
 
 
-def _current(db: Path) -> bool:
-    """False when the index lacks the metadata of this version (built by an older one)."""
-    try:
-        guide = Guide(db)
-    except Exception:  # noqa: BLE001
+def _current(db: Path, stamp: str) -> bool:
+    """True when the index was built from exactly the entries of this version."""
+    if not db.exists():
         return False
     try:
-        return guide.meta("locale") == "en"
-    finally:
-        guide.close()
+        guide = Guide(db)
+        try:
+            return guide.meta("fingerprint") == stamp
+        finally:
+            guide.close()
+    except sqlite3.Error:  # not a database, or a damaged one
+        return False
+
+
+def _installed_synesis() -> str:
+    """Version of the compiler in this environment ("" when it is not installed)."""
+    try:
+        return metadata.version("synesis")
+    except metadata.PackageNotFoundError:
+        return ""
 
 
 def _envelope(guide: Guide) -> dict[str, Any]:
     return {
         "help_version": __version__,
         "synesis_version": guide.meta("synesis_version"),
+        "installed_synesis_version": _installed_synesis(),
         "locale": "en",
     }
 
@@ -156,6 +177,24 @@ def _cmd_list(guide: Guide, category: str | None, fmt: str) -> int:
     return EXIT_FOUND
 
 
+def _dashed_terms(argv: list[str]) -> list[str]:
+    """Let `lookup --strict` ask about an option of another tool.
+
+    argparse would take it for an option of this command. A leading space makes
+    it an argument; `find` and `search` strip it.
+    """
+    if not argv or argv[0] not in ("lookup", "search"):
+        return argv
+    own = {"lookup": ("--format",), "search": ("--format", "--limit")}[argv[0]]
+    out = [argv[0]]
+    for i, token in enumerate(argv[1:], 1):
+        value = argv[i + 1] if i + 1 < len(argv) else ""
+        is_own = (token in ("-h", "--help") or token.split("=")[0] in own and "=" in token
+                  or token in own and (value in ("text", "json") or value.isdigit()))
+        out.append(token if is_own or not token.startswith("-") else f" {token}")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         prog="synesis-help",
@@ -170,7 +209,8 @@ def main(argv: list[str] | None = None) -> int:
 
     fmt_help = "json is the stable contract for agents and scripts"
     p_lookup = sub.add_parser("lookup", help="show one entry (ID, title or term)")
-    p_lookup.add_argument("term", help="entry ID (SYNESIS_E047, TYPE_CHAIN), its short form (E047) or a word")
+    p_lookup.add_argument("term", help="entry ID (TYPE_CHAIN), code (E047), keyword (ARITY), command "
+                               "(\"synesis compile\"), option (--strict) or variable")
     p_lookup.add_argument("--format", choices=("text", "json"), default="text", help=fmt_help)
 
     p_search = sub.add_parser("search", help="full-text search over all entries")
@@ -179,14 +219,17 @@ def main(argv: list[str] | None = None) -> int:
     p_search.add_argument("--limit", type=int, default=10, help="maximum results (default 10)")
 
     p_list = sub.add_parser("list", help="list the entries, optionally of one category")
-    p_list.add_argument("--category", help="overview, block, field_type, modifier, linkage, "
-                                           "case_study, ecosystem or diagnostic")
+    p_list.add_argument("--category", help=", ".join(k for k, _l in CATEGORY_ORDER))
     p_list.add_argument("--format", choices=("text", "json"), default="text", help=fmt_help)
+
+    p_export = sub.add_parser("export", help="write the whole guide as files for language models")
+    p_export.add_argument("--llms", metavar="FOLDER", required=True,
+                          help="folder for llms.txt (index) and llms-full.txt (every entry)")
 
     sub.add_parser("docs", help="how to write and fix entries")
     sub.add_parser("credits", help="authorship, license and how to cite")
 
-    args = ap.parse_args(argv)
+    args = ap.parse_args(_dashed_terms(sys.argv[1:] if argv is None else argv))
 
     if args.cmd == "docs":
         print(WRITING_GUIDE)
@@ -196,20 +239,33 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_FOUND
     if args.cmd == "build":
         try:
-            n = build(ENTRIES, DB)
+            n = build(ENTRIES, DB, __version__)
         except RuntimeError as exc:
             print(str(exc), file=sys.stderr)
             return EXIT_NOT_FOUND
         print(f"Index compiled: {DB} ({n} entries)")
         return EXIT_FOUND
 
+    if args.cmd == "export":
+        guide = Guide(_ensure_db())
+        try:
+            written = export_llms(guide, Path(args.llms))
+        except OSError as exc:
+            print(f"Cannot write to {args.llms}: {exc}", file=sys.stderr)
+            return EXIT_USAGE
+        finally:
+            guide.close()
+        for path in written:
+            print(f"Written: {path}")
+        return EXIT_FOUND
+
     if args.cmd in ("lookup", "search", "list"):
         guide = Guide(_ensure_db())
         try:
             if args.cmd == "lookup":
-                return _cmd_lookup(guide, args.term, args.format)
+                return _cmd_lookup(guide, args.term.strip(), args.format)
             if args.cmd == "search":
-                return _cmd_search(guide, " ".join(args.query), args.format, max(1, args.limit))
+                return _cmd_search(guide, " ".join(args.query).strip(), args.format, max(1, args.limit))
             return _cmd_list(guide, args.category, args.format)
         finally:
             guide.close()

@@ -4,6 +4,7 @@ title: "SYNESIS_I168"
 category: diagnostic
 summary: "`field_name` (phase `extraction`) pending in 2 ITEM block(s)."
 severity: Information
+aliases: [PendingPhaseFields]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

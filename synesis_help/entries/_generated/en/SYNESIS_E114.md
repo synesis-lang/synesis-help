@@ -4,7 +4,8 @@ title: "SYNESIS_E114"
 category: diagnostic
 summary: "`concept_a`: `term` in two LABEL species."
 severity: Error
-see_also: []
+aliases: [LabelSpeciesOverlap]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

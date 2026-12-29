@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Christian Maciel De Britto
 # SPDX-License-Identifier: LicenseRef-Synesis-AGPL-3.0-with-Data-Output-Exception
-"""Gera os verbetes dos modulos do ecossistema a partir do `--help` deles.
+"""Gera os verbetes dos modulos do ecossistema e de cada comando, a partir do `--help`.
 
 Mesma disciplina dos demais geradores: a fonte e a ferramenta instalada, nao
 uma transcricao que envelhece. Se o `synesis-coder` ganha um subcomando, ele
@@ -18,10 +18,14 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import importlib
+import importlib.util
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "synesis_help" / "entries"
@@ -103,6 +107,8 @@ MODULES = [
     },
     {
         "id": "ECO_HELP",
+        "aliases": "synesis-help lookup, synesis-help search, synesis-help list, "
+                   "synesis-help export, synesis-help build, synesis-help docs, llms.txt, llms",
         "cmd": "synesis-help",
         "title": "synesis-help",
         "role": "reference guide (people and agents)",
@@ -115,11 +121,18 @@ MODULES = [
             "- `synesis-help lookup <ID or term> --format=json` returns one entry "
             "(with suggestions when nothing matches exactly);\n"
             "- `synesis-help list [--category <name>] --format=json` shows what "
-            "exists.\n\n"
+            "exists;\n"
+            "- `synesis-help export --llms <folder>` writes the whole guide to "
+            "`llms.txt` (index) and `llms-full.txt`.\n\n"
+            "`lookup` accepts an entry ID, a code (`E047`), a keyword, a command "
+            "(`\"synesis compile\"`), an option of any tool (`--strict`), a variable "
+            "or the class name of a diagnostic; `match` says how it was found. "
+            "`INDEX_AZ` lists them all.\n\n"
             "Exit codes: 0 found, 1 not found, 2 usage error. Every JSON answer "
             "carries `help_version` and `synesis_version` (the compiler the "
-            "generated entries were derived from), so an agent can tell whether "
-            "the guide matches the installed compiler."
+            "generated entries were derived from), plus "
+            "`installed_synesis_version`, so an agent can tell whether the guide "
+            "matches the installed compiler."
         ),
     },
 ]
@@ -145,18 +158,28 @@ def redact_env(line: str) -> str:
     return _ENV_VALUE.sub(_ENV_PLACEHOLDER, line)
 
 
-def capture(cmd: str) -> tuple[str, str] | None:
-    """Roda `cmd --help` e devolve (versao, corpo util)."""
+def _clean_env() -> dict[str, str]:
+    """Environment without the settings of whoever generates, and a fixed width."""
+    env = {k: v for k, v in os.environ.items()
+           if not k.startswith("SYNESIS_") and not k.endswith("_API_KEY")}
+    env.update(COLUMNS="80", TERMINAL_WIDTH="80", PYTHONUTF8="1", NO_COLOR="1")
+    return env
+
+
+def capture(cmd: str, *args: str) -> tuple[str, str] | None:
+    """Roda `cmd [args] --help` e devolve (versao, corpo util)."""
     if shutil.which(cmd) is None:
         return None
     try:
         proc = subprocess.run(
-            [cmd, "--help"], capture_output=True, text=True, timeout=60,
+            [cmd, *args, "--help"], capture_output=True, text=True, timeout=60,
             encoding="utf-8", errors="replace",
             # `stdin` fechado: o language server passa a ouvir a entrada
             # padrao logo apos imprimir a ajuda e, sem isto, fica bloqueado
             # ate o timeout — falha intermitente, conforme o terminal.
             stdin=subprocess.DEVNULL,
+            # Outside any project: the coder reads the `.env` of the current folder.
+            cwd=tempfile.gettempdir(), env=_clean_env(),
         )
     except (OSError, subprocess.SubprocessError):
         return None
@@ -208,6 +231,8 @@ def build_entry(mod: dict, version: str, help_text: str) -> str:
         "source: generated",
         f"order: {mod['order']}",
     ]
+    if mod.get("aliases"):
+        header.append(f"aliases: [{mod['aliases']}]")
     if version:
         header.append(f'version: "{version}"')
     header.append("---")
@@ -233,14 +258,127 @@ def build_entry(mod: dict, version: str, help_text: str) -> str:
         "```",
         "",
         (
-            f"For the options of a subcommand: `{mod['cmd']} <command>"
-            " --help`."
+            f"The options of each command have their own entry: "
+            f"`synesis-help lookup \"{mod['cmd']} <command>\"`."
             if mod.get("has_subcommands", True)
             else "Single executable, no subcommands: the editor starts it."
         ),
         "",
     ]
     return "\n".join(parts)
+
+
+#: Tools whose commands get one entry each: entry prefix and the module with the CLI.
+COMMANDS = [
+    ("CLI_SYNESIS_", "synesis", "synesis.cli", "ECO_SYNESIS", 100),
+    ("CLI_CODER_", "synesis-coder", "synesis_coder.cli", "ECO_CODER", 200),
+    ("CLI_GRAPH_", "synesis-graph", "synesis_graph.cli", "ECO_GRAPH", 300),
+]
+
+#: Entries that explain what a command is for, beyond its options.
+COMMAND_TOPICS = {
+    "CLI_SYNESIS_COMPILE": ["REF_DIAGNOSTICS", "REF_JSON", "BLOCK_PROJECT", "BLOCK_PHASE"],
+    "CLI_SYNESIS_EXPORT": ["BLOCK_EXPORT", "REF_JSON"],
+    "CLI_SYNESIS_CHECK": ["GUIDE_FILES"],
+    "CLI_SYNESIS_VALIDATE_TEMPLATE": ["BLOCK_TEMPLATE"],
+    "CLI_SYNESIS_HELP_FIELD": ["BLOCK_FIELD", "AGENT_FIELD_TYPES"],
+    "CLI_SYNESIS_INIT": ["GUIDE_START"],
+    "CLI_CODER_PHASE": ["BLOCK_PHASE"],
+    "CLI_CODER_REVIEW": ["BLOCK_PHASE"],
+    "CLI_CODER_CONSOLIDATE": ["MOD_ROLE"],
+    "CLI_CODER_ONTOLOGY": ["BLOCK_ONTOLOGY"],
+    "CLI_CODER_DATASET": ["MOD_ON_BIBLIOGRAPHY", "MOD_CONTEXT"],
+    "CLI_CODER_MCP": ["REF_MCP"],
+    "CLI_CODER_SCHEMA": ["REF_MCP"],
+    "CLI_CODER_STATUS": ["REF_MCP"],
+    "CLI_CODER_CRITIQUE": ["GUIDE_REVIEW"],
+    "CLI_CODER_ANCHOR": ["GUIDE_REVIEW"],
+    "CLI_CODER_NORMALIZE": ["GUIDE_REVIEW"],
+    "CLI_CODER_INCORPORATE": ["GUIDE_REVIEW"],
+    "CLI_CODER_REFINE": ["GUIDE_REVIEW"],
+    "CLI_CODER_FINETUNE": ["BLOCK_EXPORT"],
+    "CLI_GRAPH_SERVE": ["REF_MCP"],
+}
+
+
+def _without_banner(help_text: str) -> str:
+    """The help from its usage line on: name and version are in the module entry."""
+    start = max(help_text.find("Usage:"), 0)
+    # synesis-coder writes the banner to stderr, captured after the help.
+    end = help_text.find("\nSYNESIS CODER (v", start)
+    return help_text[start:end if end >= 0 else None].strip()
+
+
+def build_commands() -> tuple[dict[str, str], list[str]]:
+    """One entry per command, and the tools that are not installed."""
+    import click
+
+    entries: dict[str, str] = {}
+    missing: list[str] = []
+    for prefix, cmd, module, parent, base in COMMANDS:
+        try:
+            group = importlib.import_module(module).main
+        except ImportError:
+            missing.append(cmd)
+            continue
+        assert isinstance(group, click.Group)
+        for n, (name, command) in enumerate(group.commands.items()):
+            if command.hidden:
+                continue
+            got = capture(cmd, name)
+            if got is None:
+                missing.append(f"{cmd} {name}")
+                continue
+            help_text = _without_banner(got[1])
+            eid = prefix + name.upper().replace("-", "_")
+            summary = command.get_short_help_str(limit=200).replace('"', "'")
+            usage = help_text.splitlines()[0].removeprefix("Usage: ").strip()
+            see = [*COMMAND_TOPICS.get(eid, []), parent, "REF_EXIT_CODES"]
+            if prefix == "CLI_CODER_":
+                see.append("REF_ENVIRONMENT")
+            entries[eid] = "\n".join([
+                "---",
+                f"id: {eid}",
+                f'title: "{cmd} {name}"',
+                "category: command",
+                f'summary: "{summary}"',
+                f'syntax: "{usage}"',
+                f"see_also: [{', '.join(see)}]",
+                "source: generated",
+                f"order: {base + n}",
+                "---",
+                "",
+                "<!-- GENERATED by tools/generate_ecosystem.py. Do not edit. -->",
+                "",
+                f"# {cmd} {name}",
+                "",
+                "```text",
+                help_text,
+                "```",
+                "",
+                "## See also",
+                "",
+                ", ".join(f"`{s}`" for s in see),
+                "",
+            ])
+    return entries, missing
+
+
+#: Packages whose environment variables `REF_ENVIRONMENT` must describe.
+_ENV_NAME = re.compile(r"""["'](SYNESIS_(?:CODER|DB|LSP|MCP)_[A-Z_]*[A-Z]|ANTHROPIC_API_KEY)["']""")
+
+
+def undocumented_variables() -> list[str]:
+    """Variables the installed tools read and the guide does not mention."""
+    text = (OUT.parent.parent / "authored" / "en" / "REF_ENVIRONMENT.md").read_text(encoding="utf-8")
+    names: set[str] = set()
+    for package in ("synesis_coder", "synesis_graph", "synesis_lsp"):
+        spec = importlib.util.find_spec(package)
+        if spec is None or spec.origin is None:
+            continue
+        for py in Path(spec.origin).parent.rglob("*.py"):
+            names.update(_ENV_NAME.findall(py.read_text(encoding="utf-8")))
+    return sorted(n for n in names if f"`{n}`" not in text)
 
 
 def main() -> int:
@@ -258,8 +396,16 @@ def main() -> int:
         version, help_text = got
         entries[mod["id"]] = build_entry(mod, version, help_text)
 
+    commands, not_captured = build_commands()
+    entries.update(commands)
+    missing += not_captured
+
     if missing:
         print(f"WARNING: not installed, entry not generated: {', '.join(missing)}")
+
+    unknown = undocumented_variables()
+    if unknown:
+        print(f"WARNING: not in REF_ENVIRONMENT: {', '.join(unknown)}")
 
     OUT.mkdir(parents=True, exist_ok=True)
     if args.check:
@@ -268,8 +414,14 @@ def main() -> int:
             if not (OUT / f"{eid}.md").exists()
             or (OUT / f"{eid}.md").read_text(encoding="utf-8") != content
         ]
-        if drift:
+        # A tool that is not installed says nothing about its commands.
+        orphans = [] if missing else sorted(
+            {p.stem for p in OUT.glob("CLI_*.md")} - set(entries))
+        if drift or orphans:
             print(f"DRIFT: {len(drift)} entr(ies): {', '.join(drift)}")
+            print(f"       {len(orphans)} orphan(s): {', '.join(orphans)}")
+            return 1
+        if unknown:
             return 1
         print(f"OK: {len(entries)} ecosystem entries in sync")
         return 0

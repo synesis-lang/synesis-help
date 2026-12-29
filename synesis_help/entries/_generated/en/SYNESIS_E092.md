@@ -4,6 +4,7 @@ title: "SYNESIS_E092"
 category: diagnostic
 summary: "Question `Q1` without text in QUESTIONS."
 severity: Error
+aliases: [QuestionWithoutText]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

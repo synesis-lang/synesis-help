@@ -4,7 +4,8 @@ title: "SYNESIS_E136"
 category: diagnostic
 summary: "extraction: field `field_name` (PROPERTY) outside the template."
 severity: Error
-see_also: []
+aliases: [UnknownPhaseField]
+see_also: [BLOCK_PHASE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

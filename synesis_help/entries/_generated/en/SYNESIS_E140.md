@@ -4,7 +4,8 @@ title: "SYNESIS_E140"
 category: diagnostic
 summary: "BUNDLE (example_a, example_b) split across phases."
 severity: Error
-see_also: []
+aliases: [BundleSplitAcrossPhases]
+see_also: [BLOCK_PHASE, MOD_BUNDLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

@@ -9,32 +9,35 @@ diagnostic with syntax, description, example and see-also, in the terminal for p
 for agents. Inspired by the [Norton Guides](https://harbour.github.io/ng/c52g01b/menu.html) of the
 Clipper ecosystem.
 
-**Version 0.4.0**: English-only content, a JSON contract for agents, and case
-studies. See [CHANGELOG.md](CHANGELOG.md).
+What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## Usage
 
 ```bash
 synesis-help                                  # open the guide (TUI)
 synesis-help lookup CHAIN                     # one entry in the terminal
+synesis-help lookup --budget-tokens           # any option of any tool
+synesis-help lookup "synesis compile"         # any command, with its options
+synesis-help lookup INDEX_AZ                  # everything, in alphabetical order
 synesis-help search bundle status             # full-text search
 synesis-help list --category case_study       # what exists in a category
-synesis-help build                            # rebuild the index
+synesis-help export --llms site/              # llms.txt and llms-full.txt
 ```
 
 ### For agents
 
-Agents and scripts use `--format=json`:
+Start from `synesis-help lookup AGENT_START`. Agents and scripts use `--format=json`:
 
 ```bash
 synesis-help lookup E047 --format=json        # SYNESIS_E047 (short forms work)
+synesis-help lookup MissingRequiredField --format=json   # as --diagnostics-json reports it
 synesis-help search "epistemic status" --format=json
 synesis-help list --format=json
 ```
 
 - Every answer carries `help_version`, `synesis_version` (the compiler the
-  generated entries were derived from) and `locale`.
-- `lookup` reports how it matched (`id`, `title`, `prefix`, `search`) and
+  generated entries were derived from), `installed_synesis_version` and `locale`.
+- `lookup` reports how it matched (`id`, `title`, `alias`, `prefix`, `search`) and
   returns `suggestions` when nothing matches.
 - Exit codes: `0` found, `1` not found, `2` usage error.
 
@@ -58,18 +61,22 @@ it.
 
 ## Content
 
-204 entries in English; see [INDEX.md](INDEX.md).
+259 entries in English, plus one for each option and variable; see [INDEX.md](INDEX.md).
 
 | Category | Entries | Origin |
 |---|---|---|
-| Overview | 8 | authored |
+| Overview | 11 | authored |
 | Blocks | 10 | authored |
 | Field types | 10 | generated from the compiler |
-| Modifiers | 9 | authored |
+| Modifiers | 14 | authored |
 | Linkage | 1 | generated from the compiler |
 | Case studies | 9 | authored, compiled as projects |
+| For AI agents | 5 | authored; wrong and correct forms are compiled |
+| Reference | 8 | authored; the grammar is generated |
 | Ecosystem | 5 | captured from each module's `--help` |
-| Diagnostics | 152 | generated from the compiler |
+| Commands | 30 | captured from each command's `--help` |
+| Diagnostics | 156 | generated from the compiler |
+| Parameters A–Z | — | derived from the commands and variables when the index is built |
 
 **Case studies** are complete projects (template, annotations, ontology,
 project file, exports) adapted from real research: literature reviews, factor
@@ -101,11 +108,11 @@ Writing guide: `synesis-help docs`.
 
 ```bash
 python tools/generate_entries.py           # generate derived entries
-python tools/generate_ecosystem.py         # capture the modules' --help
+python tools/generate_ecosystem.py         # capture the --help of modules and commands
 python tools/generate_entries.py --check   # fail on drift (CI)
 python tools/generate_index.py             # write INDEX.md
 python tools/validate_entries.py           # frontmatter, ids, links, English
-python tools/check_examples.py             # examples and case studies compile
+python tools/check_examples.py             # examples compile; wrong forms fail as stated
 ```
 
 `check_examples.py` compiles every example against the installed `synesis`,
@@ -130,8 +137,8 @@ pip install -e ".[dev]"
 synesis-help build     # compile the index from the entries
 ```
 
-The index (`guide.db`) is not versioned: it is built on first run, or by
-`synesis-help build` after editing an entry.
+The index (`guide.db`) is not versioned: it is built on first run and again
+whenever the version or an entry changes.
 
 ## Relation to the ecosystem
 
@@ -175,6 +182,6 @@ the same license.
 ## How to cite
 
 De Britto, C. M. (2026). *synesis-help: reference guide to the Synesis
-language* (version 0.4.0) [Software]. https://github.com/synesis-lang/synesis-help
+language* (version 0.6.0) [Software]. https://github.com/synesis-lang/synesis-help
 
 See [CITATION.cff](CITATION.cff); GitHub reads it and offers the citation.

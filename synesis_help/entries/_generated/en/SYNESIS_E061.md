@@ -4,6 +4,7 @@ title: "SYNESIS_E061"
 category: diagnostic
 summary: "File `file.syn` not included by INCLUDE ANNOTATIONS in the .synp."
 severity: Error
+aliases: [MissingAnnotationsInclude]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

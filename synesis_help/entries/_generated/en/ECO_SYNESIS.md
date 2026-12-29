@@ -55,4 +55,4 @@ Commands:
 Run 'synesis COMMAND --help' for specific parameters, output formats, and examples.
 ```
 
-For the options of a subcommand: `synesis <command> --help`.
+The options of each command have their own entry: `synesis-help lookup "synesis <command>"`.

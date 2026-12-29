@@ -4,6 +4,7 @@ title: "SYNESIS_E004"
 category: diagnostic
 summary: "Code `CODE_A` is not defined in the organizing model."
 severity: Warning
+aliases: [UndefinedCode]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

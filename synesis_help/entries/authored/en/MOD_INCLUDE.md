@@ -4,6 +4,7 @@ title: "INCLUDE"
 category: modifier
 summary: "Declares the files that make up the project."
 syntax: "INCLUDE [SHARED] <BIBLIOGRAPHY|ANNOTATIONS|ONTOLOGY|DATASET> \"<file>\""
+aliases: [shared, shared ontology]
 see_also: [BLOCK_PROJECT, GUIDE_FILES, MOD_ON_BIBLIOGRAPHY, SYNESIS_E061, SYNESIS_E062, SYNESIS_E075, SYNESIS_E084]
 source: authored
 order: 60

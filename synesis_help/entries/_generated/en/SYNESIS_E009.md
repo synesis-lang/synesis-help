@@ -4,6 +4,7 @@ title: "SYNESIS_E009"
 category: diagnostic
 summary: "Simple chain in `field_name` but the template requires named relations."
 severity: Error
+aliases: [SimpleChainWithRelationsRequired]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

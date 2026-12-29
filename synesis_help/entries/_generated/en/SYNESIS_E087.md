@@ -4,6 +4,7 @@ title: "SYNESIS_E087"
 category: diagnostic
 summary: "`[N]` prefix in the VALUES of `field_name` (ENUMERATED type) — the index is exclusive to ORDERED."
 severity: Error
+aliases: [IndexOnEnumeratedValue]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"
