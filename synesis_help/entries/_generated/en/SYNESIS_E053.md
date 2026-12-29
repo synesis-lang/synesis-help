@@ -4,7 +4,8 @@ title: "SYNESIS_E053"
 category: diagnostic
 summary: "Invalid operator `=>` in ARITY of field `field_name` — use >=, >, <=, <, =."
 severity: Error
-see_also: []
+aliases: [InvalidArityOperator]
+see_also: [MOD_ARITY]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

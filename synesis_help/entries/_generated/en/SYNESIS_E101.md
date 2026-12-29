@@ -4,7 +4,8 @@ title: "SYNESIS_E101"
 category: diagnostic
 summary: "`field_name`: concept `concept_a` without an ONTOLOGY block."
 severity: Error
-see_also: []
+aliases: [UndeclaredConcept]
+see_also: [BLOCK_ONTOLOGY, MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

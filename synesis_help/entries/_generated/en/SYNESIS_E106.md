@@ -4,6 +4,7 @@ title: "SYNESIS_E106"
 category: diagnostic
 summary: "Role `HIERARCHY KIND` without a species in the field `field_name`."
 severity: Error
+aliases: [RoleRequiresSpecies]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

@@ -4,6 +4,7 @@ title: "SYNESIS_E162"
 category: diagnostic
 summary: "`field_name` in OUTPUT and in TARGET (answer leaks into the prompt)."
 severity: Warning
+aliases: [AlpacaFieldLeak]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

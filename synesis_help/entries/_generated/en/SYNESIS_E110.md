@@ -4,6 +4,7 @@ title: "SYNESIS_E110"
 category: diagnostic
 summary: "`HIERARCHY KIND` in two fields: `field_name` and `field_name`."
 severity: Error
+aliases: [DuplicateUniqueRole]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

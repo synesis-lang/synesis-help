@@ -4,6 +4,7 @@ title: "SYNESIS_E137"
 category: diagnostic
 summary: "extraction: `field_name` is already produced by `extraction`."
 severity: Error
+aliases: [FieldInTwoPhases]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

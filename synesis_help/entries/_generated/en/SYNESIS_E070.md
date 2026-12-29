@@ -4,6 +4,7 @@ title: "SYNESIS_E070"
 category: diagnostic
 summary: "SOURCE `@author2024` duplicated in this file."
 severity: Error
+aliases: [DuplicateSourceBibref]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

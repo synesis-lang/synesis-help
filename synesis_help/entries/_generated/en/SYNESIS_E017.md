@@ -4,6 +4,7 @@ title: "SYNESIS_E017"
 category: diagnostic
 summary: "Bundle (example_a, example_b) with unequal counts: example_a=2, example_b=3."
 severity: Error
+aliases: [BundleCountMismatch]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

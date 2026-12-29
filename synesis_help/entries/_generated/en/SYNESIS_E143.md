@@ -4,7 +4,8 @@ title: "SYNESIS_E143"
 category: diagnostic
 summary: "extraction: OUTPUT `out/file.json` is not a local .syno of the project."
 severity: Error
-see_also: []
+aliases: [PhaseOutputNotLocal]
+see_also: [BLOCK_PHASE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

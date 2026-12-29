@@ -4,7 +4,8 @@ title: "SYNESIS_E111"
 category: diagnostic
 summary: "`field_name` (HIERARCHY KIND) cannot be REQUIRED: the top concepts would be invalid."
 severity: Error
-see_also: []
+aliases: [RequiredHierarchy]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

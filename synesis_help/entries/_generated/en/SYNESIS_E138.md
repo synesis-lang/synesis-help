@@ -4,7 +4,8 @@ title: "SYNESIS_E138"
 category: diagnostic
 summary: "extraction: `field_name` (ITEM) outside the phase scope."
 severity: Error
-see_also: []
+aliases: [PhaseScopeMismatch]
+see_also: [BLOCK_PHASE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

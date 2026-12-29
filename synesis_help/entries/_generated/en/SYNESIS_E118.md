@@ -4,6 +4,7 @@ title: "SYNESIS_E118"
 category: diagnostic
 summary: "Hierarchy cycle: concept_a -> concept_b -> concept_a."
 severity: Error
+aliases: [CyclicHierarchy]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

@@ -4,6 +4,7 @@ title: "SYNESIS_E085"
 category: diagnostic
 summary: "Field `field_name` (ON DATASET \"section.key\") missing in the record `author2024`."
 severity: Error
+aliases: [MissingDatasetValue]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

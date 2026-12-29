@@ -4,6 +4,7 @@ title: "SYNESIS_E091"
 category: diagnostic
 summary: "Question without identifier in QUESTIONS: `line` (use `Q1: text`)."
 severity: Error
+aliases: [QuestionWithoutId]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

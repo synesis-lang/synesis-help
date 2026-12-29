@@ -4,6 +4,7 @@ title: "SYNESIS_E001"
 category: diagnostic
 summary: "Reference `@author2024` not found in the .bib."
 severity: Error
+aliases: [UnregisteredSource]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

@@ -4,7 +4,8 @@ title: "SYNESIS_E060"
 category: diagnostic
 summary: "ARITY of field `field_name` uses non-integer value `value` — use an integer (e.g. 2)."
 severity: Error
-see_also: []
+aliases: [NonIntegerArityValue]
+see_also: [MOD_ARITY]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

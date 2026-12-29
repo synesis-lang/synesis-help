@@ -4,6 +4,7 @@ title: "SYNESIS_E021"
 category: diagnostic
 summary: "Forbidden field `field_name` in ITEM block — remove this line."
 severity: Error
+aliases: [ForbiddenFieldPresent]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

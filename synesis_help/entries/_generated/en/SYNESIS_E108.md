@@ -4,6 +4,7 @@ title: "SYNESIS_E108"
 category: diagnostic
 summary: "ROLE HIERARCHY KIND in `field_name` (SCOPE ITEM): only valid in SCOPE ONTOLOGY."
 severity: Error
+aliases: [RoleOutsideOntology]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

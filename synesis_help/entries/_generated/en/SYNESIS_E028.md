@@ -4,7 +4,8 @@ title: "SYNESIS_E028"
 category: diagnostic
 summary: "Invalid type in `field_name`: expected expected, found actual."
 severity: Error
-see_also: []
+aliases: [InvalidFieldType]
+see_also: [BLOCK_FIELD]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

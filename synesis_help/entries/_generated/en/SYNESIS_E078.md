@@ -4,6 +4,7 @@ title: "SYNESIS_E078"
 category: diagnostic
 summary: "`MODIFIER` in `field_name` (SCOPE ITEM) — only valid in SCOPE SOURCE."
 severity: Error
+aliases: [LinkageModifierOutsideSource]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

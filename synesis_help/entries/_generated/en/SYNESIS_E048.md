@@ -4,6 +4,7 @@ title: "SYNESIS_E048"
 category: diagnostic
 summary: "Field `field_name`: ARITY >= 2 requires more relations than the 2 declared."
 severity: Error
+aliases: [ArityRelationsMismatch]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

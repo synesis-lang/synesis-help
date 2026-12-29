@@ -4,6 +4,7 @@ title: "SYNESIS_E077"
 category: diagnostic
 summary: "Value `value` of `field_name` (IDENTIFIES researcher) duplicated in `author2024` and `author2024`."
 severity: Error
+aliases: [DuplicateIdentityValue]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

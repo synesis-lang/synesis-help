@@ -4,7 +4,8 @@ title: "SYNESIS_E109"
 category: diagnostic
 summary: "Repeated ROLE in the field `field_name`."
 severity: Error
-see_also: []
+aliases: [DuplicateRole]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

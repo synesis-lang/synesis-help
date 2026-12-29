@@ -4,6 +4,7 @@ title: "SYNESIS_W083"
 category: diagnostic
 summary: "Orphan REFERS TO `value` (researcher) in member_a."
 severity: Warning
+aliases: [OrphanReference]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

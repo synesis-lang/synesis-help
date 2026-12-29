@@ -4,6 +4,7 @@ title: "SYNESIS_E003"
 category: diagnostic
 summary: "SOURCE `@author2024` has no associated ITEM."
 severity: Warning
+aliases: [SourceWithoutItems]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

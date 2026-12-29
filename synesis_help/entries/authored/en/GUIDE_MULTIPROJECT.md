@@ -3,6 +3,7 @@ id: GUIDE_MULTIPROJECT
 title: "Connected projects"
 category: overview
 summary: "How independent projects link through shared entities (IDENTIFIES / REFERS TO)."
+aliases: [multiproject, linked projects]
 see_also: [MOD_IDENTIFIES, LINKAGE_SCOPES, BLOCK_SOURCE, GUIDE_PRIMITIVES, SYNESIS_W083, SYNESIS_I080, CASE_LINKED_PROFILES]
 source: authored
 order: 50

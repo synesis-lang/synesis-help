@@ -4,6 +4,7 @@ title: "SYNESIS_I166"
 category: diagnostic
 summary: "`field_name` qualifies `chain` in the BUNDLE and is not in the dataset."
 severity: Information
+aliases: [AlpacaBundlePartnerOmitted]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

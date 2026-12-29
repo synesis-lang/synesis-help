@@ -4,7 +4,8 @@ title: "SYNESIS_E155"
 category: diagnostic
 summary: "SKOS quality \"condition\" (2)."
 severity: Warning
-see_also: []
+aliases: [SkosQualityNotice]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

@@ -42,8 +42,8 @@ jobs:
     name: Content Integrity
     runs-on: ubuntu-latest
 
-    # O conteudo deste pacote e majoritariamente DERIVADO: 82 verbetes saem da
-    # sondagem do compilador e 4 do `--help` dos modulos. Um verbete que diverge
+    # O conteudo deste pacote e majoritariamente DERIVADO: os diagnosticos,
+    # os tipos e a gramatica saem da sondagem do compilador; os comandos, do `--help`. Um verbete que diverge
     # da ferramenta e pior que documentacao ausente — o pesquisador confia no
     # que le. Estes checks sao o que impede a divergencia, e por isso sao trava
     # de CI, nao rotina manual.

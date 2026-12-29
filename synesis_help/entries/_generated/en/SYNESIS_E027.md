@@ -4,6 +4,7 @@ title: "SYNESIS_E027"
 category: diagnostic
 summary: "Invalid value `value` for `field_name`."
 severity: Error
+aliases: [InvalidEnumeratedValue]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

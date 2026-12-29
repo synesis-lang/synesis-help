@@ -4,6 +4,7 @@ title: "SYNESIS_E030"
 category: diagnostic
 summary: "Value `1.5` outside the range [1.5..1.5] in the field `field_name`."
 severity: Error
+aliases: [ScaleOutOfRange]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

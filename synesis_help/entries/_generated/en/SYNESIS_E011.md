@@ -4,7 +4,8 @@ title: "SYNESIS_E011"
 category: diagnostic
 summary: "Qualified chain with incorrect structure: example_a -> example_b."
 severity: Error
-see_also: []
+aliases: [MalformedQualifiedChain]
+see_also: [TYPE_CHAIN, MOD_RELATIONS]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

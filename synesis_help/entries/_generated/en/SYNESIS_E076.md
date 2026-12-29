@@ -4,6 +4,7 @@ title: "SYNESIS_E076"
 category: diagnostic
 summary: "File `file.syn` could not be read: reason."
 severity: Error
+aliases: [UnreadableIncludedFile]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

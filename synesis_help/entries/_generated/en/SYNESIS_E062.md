@@ -4,6 +4,7 @@ title: "SYNESIS_E062"
 category: diagnostic
 summary: "File `file.syn` not included by INCLUDE ONTOLOGY in the .synp."
 severity: Error
+aliases: [MissingOntologyInclude]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

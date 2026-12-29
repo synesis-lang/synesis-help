@@ -3,6 +3,7 @@ id: GUIDE_FILES
 title: "Files and extensions"
 category: overview
 summary: "Which file holds what, how they reference each other, and the rule that catches everyone."
+aliases: [annotations, synp, synt, syn, syno, synr, .synp, .synt, .syn, .syno, .synr, .bib, .toml, files, extensions, file extensions]
 see_also: [GUIDE_START, BLOCK_PROJECT, MOD_INCLUDE, SYNESIS_E061, SYNESIS_E062, GUIDE_REVIEW]
 source: authored
 order: 20
@@ -53,6 +54,14 @@ this rule, which is why it is best kept in a separate folder (`revisions/`).
 
 This is deliberate: a data file silently ignored is worse than a missing one,
 because the analysis becomes incomplete without anyone noticing.
+
+## Names of files and folders
+
+No name is fixed: only the extensions matter. `synesis init` uses
+`project.synp`, `template.synt`, `annotations.syn`, `ontology.syno` and
+`references.bib`. Files are UTF-8 text; keep them in version control. Do not
+commit `.env` (keys) nor `<project>.runs/` unless you want the run records in
+the history.
 
 ## Empty files
 

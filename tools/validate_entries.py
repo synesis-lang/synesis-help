@@ -10,6 +10,8 @@ Checks:
      and have a `## Syntax` section, without bare "..." in place of structure
   5. the guide is in English: Portuguese section headings are refused
   6. case studies have the sections every case study shares
+  7. an alias belongs to one entry only
+  8. every entry ID cited in the text (`MOD_ROLE`, `SYNESIS_E047`) exists
 
 Usage:
     python tools/validate_entries.py
@@ -27,11 +29,12 @@ LOCALE = "en"
 REQUIRED_KEYS = {"id", "title", "category", "summary", "source"}
 CATEGORIES = {
     "overview", "block", "field_type", "modifier", "linkage",
-    "case_study", "ecosystem", "diagnostic",
+    "case_study", "agent", "reference", "ecosystem", "command", "diagnostic",
 }
 
 #: Categories that document a construct of the language: they must show its form.
 SYNTAX_CATEGORIES = {"block", "field_type", "modifier", "linkage"}
+#: `GRAMMAR` has its own test: every keyword of the compiler appears in it.
 
 #: Every case study walks the same path, so readers (and agents) know where to look.
 CASE_SECTIONS = (
@@ -48,6 +51,10 @@ PT_HEADINGS = re.compile(
     r"Mensagem do compilador|Onde aparece|Valor na anotação)\s*$",
     re.MULTILINE,
 )
+
+
+#: An entry ID in backticks. Placeholders of the writing guide do not reach here.
+CITED_ID = re.compile(r"`((?:BLOCK|TYPE|MOD|GUIDE|CASE|AGENT|REF|ECO|CLI)_[A-Z_]+|SYNESIS_[EWI]\d{3})`")
 
 
 def parse_frontmatter(text: str) -> dict[str, str] | None:
@@ -77,6 +84,8 @@ def check(root: Path = ROOT) -> tuple[list[str], dict[str, Path]]:
     problems: list[str] = []
     ids: dict[str, Path] = {}
     links: list[tuple[str, str, Path]] = []
+    cited: list[tuple[str, Path]] = []
+    aliases: dict[str, str] = {}
 
     for md in sorted(root.rglob("*.md")):
         rel = md.relative_to(root)
@@ -130,9 +139,17 @@ def check(root: Path = ROOT) -> tuple[list[str], dict[str, Path]]:
         if eid in ids:
             problems.append(f"{rel}: duplicate id '{eid}'")
         ids[eid] = md
+        for alias in parse_list(fm.get("aliases", "")):
+            owner = aliases.setdefault(alias.lower(), eid)
+            if owner != eid:
+                problems.append(f"{rel}: alias '{alias}' already belongs to {owner}")
+        cited += [(ref, md) for ref in sorted(set(CITED_ID.findall(text)))]
         for target in parse_list(fm.get("see_also", "")):
             links.append((eid, target, md))
 
+    for ref, path in cited:
+        if ref not in ids:
+            problems.append(f"{path.relative_to(root)}: cites `{ref}`, which does not exist")
     for src, target, path in links:
         if target not in ids:
             problems.append(f"{path.relative_to(root)}: see_also '{target}' does not exist")

@@ -4,6 +4,7 @@ title: "SYNESIS_E156"
 category: diagnostic
 summary: "2 registered IRI(s) outside NAMESPACE `https://example.org/id/`."
 severity: Warning
+aliases: [RegistryOutsideNamespace]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

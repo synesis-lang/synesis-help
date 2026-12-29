@@ -4,7 +4,8 @@ title: "SYNESIS_E123"
 category: diagnostic
 summary: "`RELATION` in several CHAIN fields; use FROM."
 severity: Warning
-see_also: []
+aliases: [AmbiguousRelation]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

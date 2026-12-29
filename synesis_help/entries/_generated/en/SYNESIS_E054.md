@@ -4,6 +4,7 @@ title: "SYNESIS_E054"
 category: diagnostic
 summary: "FORMAT declared in `field_name` (type TEXT) — FORMAT is exclusive to SCALE."
 severity: Error
+aliases: [FormatOnNonScale]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

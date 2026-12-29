@@ -4,6 +4,7 @@ title: "SYNESIS_E300"
 category: diagnostic
 summary: "Field `field_name` (ON BIBLIOGRAPHY) is written in the SOURCE block of `author2024` — remove the line; to change the value, edit the `.bib` entry."
 severity: Error
+aliases: [ExternalFieldWritten]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

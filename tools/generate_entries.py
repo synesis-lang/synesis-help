@@ -112,7 +112,8 @@ TYPE_VALUE_FORM = {
             "fragment the corpus. Writing the label is `SYNESIS_E088`."
         ),
         "ENUMERATED": (
-            "The value written is the **label** declared in `VALUES`:\n"
+            "The value written is the **label** declared in `VALUES`, with the same "
+            "upper and lower case (`SYNESIS_E027`):\n"
             "\n"
             "```synesis\n"
             "zone: Method\n"
@@ -138,11 +139,45 @@ TYPE_VALUE_FORM = {
             "One or more concepts separated by commas:\n"
             "\n"
             "```synesis\n"
-            "code: social cohesion, trust\n"
+            "code: social_cohesion, trust\n"
             "```\n"
             "\n"
-            "Each concept should have an `ONTOLOGY` block. A missing comma between "
-            "two concepts is caught by a dedicated detector."
+            "A concept has no spaces: `social cohesion` is refused with "
+            "`SYNESIS_E033`, which is also what a forgotten comma produces. Each "
+            "concept should have an `ONTOLOGY` block; one without it is a "
+            "warning (`SYNESIS_E090`), not an error."
+        ),
+        "SCALE": (
+            "A number inside the interval of `FORMAT`:\n"
+            "\n"
+            "```synesis\n"
+            "confidence: 4\n"
+            "```\n"
+            "\n"
+            "Outside the interval it is `SYNESIS_E030`; a decimal value is "
+            "`SYNESIS_E026`. The interval holds whole numbers from zero up: for "
+            "a proportion, use `FORMAT [0..100]`."
+        ),
+        "DATE": (
+            "The compiler stores the date as you write it and does **not** check "
+            "its form (`3/4/2024` passes). Say the form in `GUIDELINES`; ISO 8601 "
+            "sorts correctly in every export:\n"
+            "\n"
+            "```synesis\n"
+            "interview_date: 2024-04-03\n"
+            "```"
+        ),
+        "QUOTATION": (
+            "The words of the source, copied. Quotation marks are optional and, "
+            "when written, belong to the value:\n"
+            "\n"
+            "```synesis\n"
+            "quote: the river rose without warning,\n"
+            "    and nobody had told us\n"
+            "```\n"
+            "\n"
+            "The compiler does not know whether the excerpt occurs in the source: "
+            "`synesis-coder anchor` checks that."
         ),
     }
 }
@@ -150,7 +185,9 @@ TYPE_VALUE_FORM = {
 #: Diagnostics that govern the VALUE of a type (not its declaration).
 TYPE_VALUE_CODES = {
     "ORDERED": ["SYNESIS_E088"],
-    "ENUMERATED": ["SYNESIS_E087"],
+    "ENUMERATED": ["SYNESIS_E027", "SYNESIS_E087"],
+    "CODE": ["SYNESIS_E033", "SYNESIS_E090"],
+    "SCALE": ["SYNESIS_E026", "SYNESIS_E030"],
 }
 
 TYPE_SUMMARY = {
@@ -510,6 +547,26 @@ def _quoted(text: str) -> str:
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+#: Construct behind the codes that no authored entry cites. The others get their
+#: links from the entries that cite them, when the index is built.
+DIAGNOSTIC_TOPICS = {
+    "TYPE_CHAIN": "E008 E011", "MOD_RELATIONS": "E008 E011", "TYPE_ORDERED": "E029",
+    "MOD_VALUES": "E029 E058 E059", "BLOCK_FIELD": "E028", "TYPE_TOPIC": "E032 E132",
+    "MOD_FORMAT": "E052", "MOD_ARITY": "E053 E060", "GUIDE_FILES": "E072 E089",
+    "BLOCK_EXPORT": "E097 E098 E100 E123 E124 E125 E126 E128 E129 E130 E131 E151 E154 E155 "
+                    "E160 E161",
+    "BLOCK_ONTOLOGY": "E101 E103 E112 E120", "REF_WRITING": "E102 E103",
+    "MOD_ROLE": "E101 E105 E109 E111 E113 E114 E119 E121 E146 E147",
+    "BLOCK_PHASE": "E134 E135 E136 E138 E140 E143 E144", "REF_ENVIRONMENT": "E144",
+    "MOD_BUNDLE": "E140", "TYPE_CODE": "W031", "MOD_ON_BIBLIOGRAPHY": "E089",
+}
+
+
+def _topics(code: str) -> list[str]:
+    short = code.removeprefix("SYNESIS_")
+    return [topic for topic, codes in DIAGNOSTIC_TOPICS.items() if short in codes.split()]
+
+
 def gen_diagnostics(lang: str = "en") -> dict[str, str]:
     t = L[lang]
     out: dict[str, str] = {}
@@ -541,7 +598,9 @@ def gen_diagnostics(lang: str = "en") -> dict[str, str]:
                 category="diagnostic",
                 summary=_quoted(summary + "."),
                 severity=t[sev_key],
-                see_also=[],
+                # `--diagnostics-json` reports the class name, not the code.
+                aliases=[n for n, _c in members],
+                see_also=_topics(code),
                 source="generated",
                 requires_synesis=f'">={SYNESIS_VERSION}"',
             ),
@@ -671,6 +730,88 @@ def gen_linkage(lang: str = "en") -> dict[str, str]:
     return {"LINKAGE_SCOPES": "\n".join(body)}
 
 
+# --------------------------------------------------------------------------
+# Gerador (d): gramatica
+# --------------------------------------------------------------------------
+
+GRAMMAR_FILE = Path(R.__file__).resolve().parent.parent / "grammar" / "synesis.lark"
+_KEYWORD = re.compile(r"^KW_(\w+?)(?:\.\d+)?:", re.MULTILINE)
+
+
+def grammar_keywords() -> list[str]:
+    """Every reserved word of the language, as declared in the grammar."""
+    return _KEYWORD.findall(GRAMMAR_FILE.read_text(encoding="utf-8"))
+
+
+def gen_grammar(lang: str = "en") -> dict[str, str]:
+    t = L[lang]
+    rules: list[str] = []
+    for line in GRAMMAR_FILE.read_text(encoding="utf-8").splitlines():
+        # Comments are notes to the compiler's maintainers; keywords have their
+        # own list above the rules.
+        if line.lstrip().startswith("//") or _KEYWORD.match(line):
+            continue
+        if line.strip() or (rules and rules[-1]):
+            rules.append(line.rstrip())
+    words = grammar_keywords()
+    keyword_lines = [", ".join(words[i:i + 7]) for i in range(0, len(words), 7)]
+    body = [
+        frontmatter(
+            id="GRAMMAR",
+            title='"Grammar"',
+            category="reference",
+            summary='"The formal grammar of the language, as the compiler parses it, and every keyword."',
+            aliases=["keywords", "keyword", "reserved words", "lark", "syntax", "ebnf"],
+            see_also=["REF_WRITING", "GUIDE_FILES", "BLOCK_PROJECT", "BLOCK_TEMPLATE", "BLOCK_ITEM"],
+            source="generated",
+            order=20,
+            requires_synesis=f'">={SYNESIS_VERSION}"',
+        ),
+        "",
+        t["gen_warning"],
+        "",
+        "# Grammar",
+        "",
+        "## Description",
+        "",
+        f"The grammar file of synesis {SYNESIS_VERSION} (LALR, Lark notation), without",
+        "its internal comments. Use it to settle whether a form exists. For how to",
+        "write values, comments and names, read `REF_WRITING` first.",
+        "",
+        "The grammar is necessary, not sufficient. It accepts `code: two words`,",
+        "an unknown `ROLE` or an `EXPORT` property that does not exist; the",
+        "compiler refuses them afterwards, with a code of its own.",
+        "",
+        "## Keywords",
+        "",
+        "In any mix of upper and lower case:",
+        "",
+        "```text",
+        ",\n".join(keyword_lines),
+        "```",
+        "",
+        "`INPUT`, `OUTPUT`, `RULES`, `INSTRUCTION`, `NAMESPACE` and the other",
+        "properties of `EXPORT` and `PHASE`, like the names of roles, are ordinary",
+        "words validated by the compiler: see `BLOCK_EXPORT`, `BLOCK_PHASE` and",
+        "`MOD_ROLE`.",
+        "",
+        "## Rules",
+        "",
+        "`KW_X` is the keyword `X`; `_INDENT` and `_DEDENT` are the start and the",
+        "end of an indented group.",
+        "",
+        "```text",
+        "\n".join(rules).strip(),
+        "```",
+        "",
+        "## See also",
+        "",
+        "`REF_WRITING`, `GUIDE_FILES`, `BLOCK_PROJECT`, `BLOCK_TEMPLATE`, `BLOCK_ITEM`",
+        "",
+    ]
+    return {"GRAMMAR": "\n".join(body)}
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="fail on drift")
@@ -680,6 +821,7 @@ def main() -> int:
     entries.update(gen_field_types())
     entries.update(gen_diagnostics())
     entries.update(gen_linkage())
+    entries.update(gen_grammar())
 
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -689,12 +831,12 @@ def main() -> int:
             p = OUT / f"{eid}.md"
             if not p.exists() or p.read_text(encoding="utf-8") != content:
                 drift.append(eid)
-        # `ECO_*` sai de tools/generate_ecosystem.py, que grava no mesmo
+        # `ECO_*` e `CLI_*` saem de tools/generate_ecosystem.py, que grava no mesmo
         # diretorio. Sem esta excecao elas contam como orfas e o --check
         # NUNCA fica verde — um check sempre vermelho e um check ignorado,
         # e seria justamente o que esconderia uma orfa de verdade.
         existing = {
-            p.stem for p in OUT.glob("*.md") if not p.stem.startswith("ECO_")
+            p.stem for p in OUT.glob("*.md") if not p.stem.startswith(("ECO_", "CLI_"))
         }
         orphans = existing - set(entries)
         if drift or orphans:

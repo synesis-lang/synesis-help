@@ -3,7 +3,7 @@ id: GUIDE_ECOSYSTEM
 title: "The ecosystem"
 category: overview
 summary: "The tools around the language, when to use each, and how agents reach them."
-see_also: [ECO_SYNESIS, ECO_LSP, ECO_CODER, ECO_GRAPH, ECO_HELP, GUIDE_START, GUIDE_REVIEW]
+see_also: [ECO_SYNESIS, ECO_LSP, ECO_CODER, ECO_GRAPH, ECO_HELP, GUIDE_INSTALL, AGENT_START, GUIDE_REVIEW]
 source: authored
 order: 60
 ---
@@ -23,6 +23,9 @@ disagreeing about what a valid project is.
 | `synesis-coder` | assisted annotation | to annotate a large corpus |
 | `synesis-graph` | graph export | to analyse as a graph, serve it to AI clients |
 | `synesis-help` | this guide | to look up the language (people and agents) |
+| VS Code extension | editor | to write, navigate and see relations |
+| Zotero plugin | sources | to bring highlights and notes into a project |
+| Synesis Skill | assistant | to be guided through a project in conversation |
 
 ## The workflow
 
@@ -71,22 +74,13 @@ synesis-help lookup SYNESIS_E047 --format=json
 ```
 
 `synesis-help` answers in a stable JSON contract with the version of the
-compiler its entries were derived from. See `ECO_HELP`.
+compiler its entries were derived from. See `ECO_HELP`. Start from
+`AGENT_START`; the MCP servers are in `REF_MCP`.
 
 ## Installation
 
-Each module is its own package:
-
-```text
-pip install synesis          # compiler (required)
-pip install synesis-lsp      # editor server
-pip install synesis-coder    # assisted annotation
-pip install synesis-graph    # graph export
-pip install synesis-help     # this guide
-```
-
-The VS Code extension finds `synesis-lsp` by itself when it is installed in
-the same environment.
+Each module is its own package; only `synesis` is required. The packages, the
+extension, the Zotero plugin and the Skill are in `GUIDE_INSTALL`.
 
 ## See also
 

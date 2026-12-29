@@ -4,6 +4,7 @@ title: "SYNESIS_E051"
 category: diagnostic
 summary: "Field `field_name` (SCALE) without a FORMAT declaration in the template."
 severity: Error
+aliases: [ScaleWithoutFormat]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

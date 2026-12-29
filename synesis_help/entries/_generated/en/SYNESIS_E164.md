@@ -4,6 +4,7 @@ title: "SYNESIS_E164"
 category: diagnostic
 summary: "`field_name` not supported yet (reason)."
 severity: Warning
+aliases: [AlpacaFieldNotSupported]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

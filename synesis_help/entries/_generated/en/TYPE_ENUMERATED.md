@@ -4,7 +4,7 @@ title: "ENUMERATED"
 category: field_type
 summary: "One value from a closed list, without order."
 syntax: FIELD <name> TYPE ENUMERATED SCOPE <scope> VALUES ... END VALUES [...] END FIELD
-see_also: [SYNESIS_E050, SYNESIS_E054, SYNESIS_E055, SYNESIS_E056, SYNESIS_E087, TYPE_QUOTATION, TYPE_MEMO, TYPE_CODE]
+see_also: [SYNESIS_E027, SYNESIS_E050, SYNESIS_E054, SYNESIS_E055, SYNESIS_E056, SYNESIS_E087, TYPE_QUOTATION, TYPE_MEMO, TYPE_CODE]
 source: generated
 order: 70
 requires_synesis: ">=0.19.0"
@@ -42,7 +42,7 @@ END FIELD
 
 ## Value in the annotation
 
-The value written is the **label** declared in `VALUES`:
+The value written is the **label** declared in `VALUES`, with the same upper and lower case (`SYNESIS_E027`):
 
 ```synesis
 zone: Method
@@ -68,4 +68,4 @@ Unlike `ORDERED`, there is no index: `ENUMERATED` has no order, so the `[N]` pre
 
 ## See also
 
-`SYNESIS_E050`, `SYNESIS_E054`, `SYNESIS_E055`, `SYNESIS_E056`, `SYNESIS_E087`, `TYPE_QUOTATION`, `TYPE_MEMO`, `TYPE_CODE`
+`SYNESIS_E027`, `SYNESIS_E050`, `SYNESIS_E054`, `SYNESIS_E055`, `SYNESIS_E056`, `SYNESIS_E087`, `TYPE_QUOTATION`, `TYPE_MEMO`, `TYPE_CODE`

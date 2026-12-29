@@ -4,6 +4,7 @@ title: "SYNESIS_E069"
 category: diagnostic
 summary: "Field `field_name` defined more than once in the template."
 severity: Error
+aliases: [DuplicateFieldName]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

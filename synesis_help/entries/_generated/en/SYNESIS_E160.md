@@ -4,7 +4,8 @@ title: "SYNESIS_E160"
 category: diagnostic
 summary: "Unknown field `field_name`."
 severity: Warning
-see_also: []
+aliases: [AlpacaUnknownField]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

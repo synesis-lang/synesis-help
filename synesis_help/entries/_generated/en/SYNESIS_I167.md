@@ -4,6 +4,7 @@ title: "SYNESIS_I167"
 category: diagnostic
 summary: "Built-in pairs drop `field_name` (qualifies `chain`); declare MAP ... TO OUTPUT."
 severity: Information
+aliases: [AlpacaLegacyDropsQualifier]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

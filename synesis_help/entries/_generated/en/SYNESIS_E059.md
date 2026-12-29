@@ -4,7 +4,8 @@ title: "SYNESIS_E059"
 category: diagnostic
 summary: "Duplicate value `value` in the VALUES block of `field_name`."
 severity: Error
-see_also: []
+aliases: [DuplicateValue]
+see_also: [MOD_VALUES]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

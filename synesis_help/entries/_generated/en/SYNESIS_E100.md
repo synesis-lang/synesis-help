@@ -4,7 +4,8 @@ title: "SYNESIS_E100"
 category: diagnostic
 summary: "Invalid GENERATED_AT `value` (ISO 8601 with time zone)."
 severity: Warning
-see_also: []
+aliases: [InvalidGeneratedAt]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

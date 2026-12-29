@@ -4,6 +4,7 @@ title: "SYNESIS_E018"
 category: diagnostic
 summary: "Bundle `example_a, example_b` declared with only one field in the template."
 severity: Error
+aliases: [SingleFieldBundle]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

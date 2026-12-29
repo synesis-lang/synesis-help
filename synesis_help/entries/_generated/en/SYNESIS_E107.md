@@ -4,6 +4,7 @@ title: "SYNESIS_E107"
 category: diagnostic
 summary: "`field_name`: `HIERARCHY KIND` exige TYPE expected (e actual)."
 severity: Error
+aliases: [RoleTypeMismatch]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

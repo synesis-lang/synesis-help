@@ -4,6 +4,7 @@ title: "SYNESIS_E099"
 category: diagnostic
 summary: "`MAP` is not accepted in this format."
 severity: Warning
+aliases: [MapNotSupported]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

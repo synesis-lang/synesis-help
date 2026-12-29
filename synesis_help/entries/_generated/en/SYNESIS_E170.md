@@ -4,6 +4,7 @@ title: "SYNESIS_E170"
 category: diagnostic
 summary: "example_a, example_b not allowed with --until-phase example."
 severity: Error
+aliases: [PartialExportNotSupported]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

@@ -4,7 +4,8 @@ title: "SYNESIS_E161"
 category: diagnostic
 summary: "`field_name` mapped twice to TARGET."
 severity: Warning
-see_also: []
+aliases: [AlpacaDuplicateField]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

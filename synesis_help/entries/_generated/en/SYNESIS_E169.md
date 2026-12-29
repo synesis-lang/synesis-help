@@ -4,6 +4,7 @@ title: "SYNESIS_E169"
 category: diagnostic
 summary: "`--until-phase name`: no such phase."
 severity: Error
+aliases: [UnknownUntilPhase]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

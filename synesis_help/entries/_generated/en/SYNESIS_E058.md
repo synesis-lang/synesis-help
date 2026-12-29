@@ -4,7 +4,8 @@ title: "SYNESIS_E058"
 category: diagnostic
 summary: "Value `\"value\"` in `field_name` has whitespace at the start or end."
 severity: Error
-see_also: []
+aliases: [ValueWithWhitespace]
+see_also: [MOD_VALUES]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

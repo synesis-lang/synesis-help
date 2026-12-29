@@ -4,6 +4,7 @@ title: "SYNESIS_E005"
 category: diagnostic
 summary: "Project has ONTOLOGY blocks but the template does not declare ONTOLOGY FIELDS."
 severity: Error
+aliases: [OntologyWithoutTemplateFields]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

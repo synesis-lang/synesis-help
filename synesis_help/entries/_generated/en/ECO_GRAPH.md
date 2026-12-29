@@ -54,4 +54,4 @@ Commands:
 Run 'synesis-graph COMMAND --help' for options and examples of each backend.
 ```
 
-For the options of a subcommand: `synesis-graph <command> --help`.
+The options of each command have their own entry: `synesis-help lookup "synesis-graph <command>"`.

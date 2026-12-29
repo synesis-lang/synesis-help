@@ -4,6 +4,7 @@ title: "SYNESIS_E122"
 category: diagnostic
 summary: "Unknown relation `RELATION`."
 severity: Warning
+aliases: [UnknownRelation]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

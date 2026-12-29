@@ -11,6 +11,53 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-29
+
+Help for agents, an index of every command and parameter, and the reference that
+was missing — 259 entries, plus the options and variables derived from them.
+
+### Added
+
+- **Index of every command and parameter.** `lookup` finds any option of any tool
+  (`lookup --budget-tokens`), environment variable, command (`lookup "synesis
+  compile"`), keyword and property. `INDEX_AZ` lists them in alphabetical order;
+  the guide has the category *Parameters A–Z*, and INDEX.md the same list.
+- **Commands** (30 entries): each command of `synesis`, `synesis-coder` and
+  `synesis-graph` with all its options, captured from `--help`.
+- **For AI agents** (5 entries): how to work, pitfalls, and recipes to choose field
+  types, write `GUIDELINES` and fix diagnostics. Each pitfall has a wrong and a
+  correct form, and both are compiled by `tools/check_examples.py`.
+- **Reference** (8 entries): writing rules, the grammar (generated from the
+  compiler), exit codes, diagnostics, the compiled JSON, Python API, environment
+  variables, MCP.
+- `GUIDE_INSTALL`, `GUIDE_PROBLEMS`, `GUIDE_GLOSSARY`; `MOD_ARITY`, `MOD_RELATIONS`,
+  `MOD_VALUES`, `MOD_FORMAT`, `MOD_CONTEXT`.
+- `synesis-help export --llms <folder>` writes `llms.txt` and `llms-full.txt`.
+- `lookup` accepts the class name of a diagnostic (`MissingRequiredField`), which is
+  what `synesis compile --diagnostics-json` reports. New value `alias` in `match`.
+- JSON answers carry `installed_synesis_version`.
+- Every diagnostic links to the block, modifier or type whose rule it enforces.
+
+### Fixed
+
+- **An upgrade kept the old index.** After `pip install -U`, the guide went on
+  answering with the entries of the previous version (0.5.0 did not find
+  `SYNESIS_E300`). The index is now rebuilt when the version or any entry changes.
+- The index is written to a temporary file and moved into place, so commands
+  started together do not read an incomplete one.
+- `BLOCK_ITEM`, `BLOCK_ONTOLOGY`: a code without an `ONTOLOGY` block is a warning,
+  not an error.
+- `TYPE_CODE`: the example used a concept with a space, which the compiler refuses.
+- `MOD_GUIDELINES`: only lines that start with "End" are a problem.
+- `GUIDE_REVIEW`: the states of `anchor` are found, not found and unverifiable, and
+  it takes a file, not a folder.
+- `GUIDE_START`: the terminal does not show the code of a problem; says how to find
+  its entry.
+- `BLOCK_PHASE`: phases over annotations and `--until-phase`.
+- `tools/generate_index.py --check` ignored the option and never failed in CI.
+
+
+
 ## [0.5.0] — 2026-12-21
 
 Entries regenerated for **synesis 0.19.0** and **synesis-coder 0.17.0** — 208 entries.
@@ -467,6 +514,7 @@ Recorded in `synesis-planning/synesis-help/achados_geracao_2026-08-08.md`:
 ---
 
 [0.3.0.dev0]: https://github.com/synesis-lang/synesis-help/compare/v0.2.1...HEAD
+[0.6.0]: https://github.com/synesis-lang/synesis-help/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/synesis-lang/synesis-help/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/synesis-lang/synesis-help/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/synesis-lang/synesis-help/compare/v0.3.0...v0.4.0

@@ -4,6 +4,7 @@ title: "SYNESIS_E084"
 category: diagnostic
 summary: "`INCLUDE SHARED` invalid for ANNOTATIONS — only ONTOLOGY accepts SHARED."
 severity: Error
+aliases: [SharedOnlyForOntology]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

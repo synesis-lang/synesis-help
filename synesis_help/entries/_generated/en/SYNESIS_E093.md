@@ -4,6 +4,7 @@ title: "SYNESIS_E093"
 category: diagnostic
 summary: "Repeated question `Q1` (first on line 2)."
 severity: Error
+aliases: [DuplicateQuestionId]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

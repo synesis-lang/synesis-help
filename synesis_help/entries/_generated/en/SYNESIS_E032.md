@@ -4,7 +4,8 @@ title: "SYNESIS_E032"
 category: diagnostic
 summary: "Value `value` in `field_name` contains spaces. Suggested fix -> `value`."
 severity: Error
-see_also: []
+aliases: [TopicWithSpaces]
+see_also: [TYPE_TOPIC]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

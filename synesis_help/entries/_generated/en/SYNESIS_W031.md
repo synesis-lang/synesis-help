@@ -4,7 +4,8 @@ title: "SYNESIS_W031"
 category: diagnostic
 summary: "Code `CODE_A` duplicated in the field `field_name`."
 severity: Warning
-see_also: []
+aliases: [DuplicateCodeInField]
+see_also: [TYPE_CODE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

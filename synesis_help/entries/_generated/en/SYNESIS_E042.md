@@ -4,6 +4,7 @@ title: "SYNESIS_E042"
 category: diagnostic
 summary: "Field `field_name` defined but missing from `ITEM FIELDS`."
 severity: Warning
+aliases: [OrphanFieldDefinition]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

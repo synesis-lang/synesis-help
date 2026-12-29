@@ -4,7 +4,7 @@ title: "SCALE"
 category: field_type
 summary: "Number inside a declared interval (intensity, confidence)."
 syntax: FIELD <name> TYPE SCALE SCOPE <scope> FORMAT [<min>..<max>] [...] END FIELD
-see_also: [SYNESIS_E051, SYNESIS_E055, SYNESIS_E056, SYNESIS_E086, TYPE_QUOTATION, TYPE_MEMO, TYPE_CODE]
+see_also: [SYNESIS_E026, SYNESIS_E030, SYNESIS_E051, SYNESIS_E055, SYNESIS_E056, SYNESIS_E086, TYPE_QUOTATION, TYPE_MEMO, TYPE_CODE]
 source: generated
 order: 90
 requires_synesis: ">=0.19.0"
@@ -37,6 +37,16 @@ FIELD example_scale TYPE SCALE
 END FIELD
 ```
 
+## Value in the annotation
+
+A number inside the interval of `FORMAT`:
+
+```synesis
+confidence: 4
+```
+
+Outside the interval it is `SYNESIS_E030`; a decimal value is `SYNESIS_E026`. The interval holds whole numbers from zero up: for a proportion, use `FORMAT [0..100]`.
+
 ## Properties
 
 | Property | Status | Error if violated |
@@ -55,4 +65,4 @@ END FIELD
 
 ## See also
 
-`SYNESIS_E051`, `SYNESIS_E055`, `SYNESIS_E056`, `SYNESIS_E086`, `TYPE_QUOTATION`, `TYPE_MEMO`, `TYPE_CODE`
+`SYNESIS_E026`, `SYNESIS_E030`, `SYNESIS_E051`, `SYNESIS_E055`, `SYNESIS_E056`, `SYNESIS_E086`, `TYPE_QUOTATION`, `TYPE_MEMO`, `TYPE_CODE`

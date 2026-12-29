@@ -8,11 +8,15 @@ edit and review), and queries run on a binary index that opens instantly.
 
 from __future__ import annotations
 
+import hashlib
+import os
 import re
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator, Optional
+
+from .parameters import derived_entries
 
 #: Ordem de apresentacao das categorias no painel esquerdo.
 CATEGORY_ORDER = [
@@ -22,7 +26,11 @@ CATEGORY_ORDER = [
     ("modifier", "Modifiers"),
     ("linkage", "Linkage"),
     ("case_study", "Case studies"),
+    ("agent", "For AI agents"),
+    ("reference", "Reference"),
     ("ecosystem", "Ecosystem"),
+    ("command", "Commands"),
+    ("parameter", "Parameters A–Z"),
     ("diagnostic", "Diagnostics"),
 ]
 CATEGORY_LABEL = dict(CATEGORY_ORDER)
@@ -42,6 +50,8 @@ class Entry:
     #: empate cai no alfabetico. Serve para que a ordem seja DIDATICA — do
     #: panorama ao detalhe — e nao alfabetica por acidente.
     order: int = 100
+    #: Other words that lead here (keywords, diagnostic class names).
+    aliases: tuple[str, ...] = ()
 
     @property
     def category_label(self) -> str:
@@ -119,6 +129,7 @@ def read_entries(root: Path) -> Iterator[Entry]:
                 see_also=_parse_list(meta.get("see_also", "")),
                 source=meta.get("source", "?"),
                 order=int(meta.get("order", 100)),
+                aliases=_parse_list(meta.get("aliases", "")),
             )
     yield from merged.values()
 
@@ -142,6 +153,10 @@ CREATE TABLE meta (
 CREATE TABLE link (
     from_id TEXT NOT NULL,
     to_id   TEXT NOT NULL
+);
+CREATE TABLE alias (
+    term TEXT PRIMARY KEY,
+    id   TEXT NOT NULL
 );
 CREATE INDEX idx_link_from ON link(from_id);
 CREATE INDEX idx_entry_cat ON entry(category);
@@ -167,23 +182,75 @@ def derived_synesis_version(entries_dir: Path) -> str:
     return max(versions, key=lambda v: tuple(int(x) if x.isdigit() else 0 for x in re.split(r"[.]", v)))
 
 
-def build(entries_dir: Path, db_path: Path) -> int:
-    """(Re)constroi o indice. Devolve o numero de entries gravadas."""
-    if db_path.exists():
+def fingerprint(entries_dir: Path, version: str) -> str:
+    """Identity of what an index was built from: help version plus the entry files.
+
+    Uses size and modification time, not content: it runs on every command.
+    An upgrade with pip, or an edited entry, changes it.
+    """
+    digest = hashlib.sha256(version.encode())
+    for md in sorted(entries_dir.rglob("*.md")):
+        stat = md.stat()
+        rel = md.relative_to(entries_dir).as_posix()
+        digest.update(f"\n{rel} {stat.st_size} {stat.st_mtime_ns}".encode())
+    return digest.hexdigest()
+
+
+#: How many entries a diagnostic points to when it has no hand-written links.
+MAX_BACKLINKS = 6
+
+
+def _backlinks(entries: list[Entry]) -> list[tuple[str, str]]:
+    """For each diagnostic without `see_also`, the entries that explain its construct.
+
+    They are the entries that cite the code: the block or modifier whose rule it
+    enforces comes first, in the presentation order of the categories.
+    """
+    rank = {key: i for i, key in enumerate(
+        ("block", "modifier", "field_type", "linkage", "agent", "reference",
+         "overview", "case_study"))}
+    citing = sorted((e for e in entries if e.category in rank),
+                    key=lambda e: (rank[e.category], e.order, e.id))
+    cited: dict[str, list[str]] = {}
+    for e in citing:
+        codes = set(re.findall(r"SYNESIS_[EWI]\d+", e.body)) | set(e.see_also)
+        for code in codes:
+            cited.setdefault(code, []).append(e.id)
+    return [(e.id, target) for e in entries
+            if e.category == "diagnostic" and not e.see_also
+            for target in cited.get(e.id, [])[:MAX_BACKLINKS]]
+
+
+def build(entries_dir: Path, db_path: Path, version: str = "") -> int:
+    """(Re)build the index and return the number of entries written.
+
+    Written to a temporary file and moved into place, so that two commands
+    started together (agents do that) never read a half-written index.
+    """
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = db_path.with_name(f"{db_path.name}.{os.getpid()}.tmp")
+    tmp.unlink(missing_ok=True)
+    stamp = fingerprint(entries_dir, version)
+    try:
+        total = _write(entries_dir, tmp, version, stamp)
         try:
-            db_path.unlink()
-        except PermissionError as exc:  # pragma: no cover - Windows
-            # No Windows o arquivo nao pode ser removido enquanto outra
-            # instancia o mantem aberto (uma TUI rodando, por exemplo).
+            os.replace(tmp, db_path)
+        except PermissionError as exc:  # Windows: another instance has it open
             raise RuntimeError(
                 f"The index is in use and cannot be rebuilt:"
                 f" {db_path}\nClose the guide (synesis-help) and try again."
             ) from exc
-    db_path.parent.mkdir(parents=True, exist_ok=True)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return total
+
+
+def _write(entries_dir: Path, db_path: Path, version: str, stamp: str) -> int:
     con = sqlite3.connect(db_path)
     try:
         con.executescript(SCHEMA)
         rows = list(read_entries(entries_dir))
+        rows += derived_entries(rows, Entry)
         con.executemany(
             'INSERT INTO entry (id,title,category,summary,syntax,body,'
             'source,"order") VALUES (?,?,?,?,?,?,?,?)',
@@ -195,15 +262,21 @@ def build(entries_dir: Path, db_path: Path) -> int:
         )
         con.executemany(
             "INSERT INTO link (from_id,to_id) VALUES (?,?)",
-            [(e.id, t) for e in rows for t in e.see_also],
+            [(e.id, t) for e in rows for t in e.see_also] + _backlinks(rows),
+        )
+        con.executemany(
+            "INSERT OR IGNORE INTO alias (term,id) VALUES (?,?)",
+            [(a.lower(), e.id) for e in rows for a in e.aliases],
         )
         con.executemany(
             "INSERT INTO entry_fts (id,title,summary,body) VALUES (?,?,?,?)",
-            [(e.id, e.title, e.summary, e.body) for e in rows],
+            [(e.id, f"{e.title} {' '.join(e.aliases)}", e.summary, e.body) for e in rows],
         )
         con.executemany(
             "INSERT INTO meta (key,value) VALUES (?,?)",
             [("synesis_version", derived_synesis_version(entries_dir)),
+             ("help_version", version),
+             ("fingerprint", stamp),
              ("locale", "en")],
         )
         con.commit()
@@ -286,6 +359,9 @@ class Guide:
                 "   CASE WHEN lower(e.title) = ? THEN 0"
                 "        WHEN lower(e.title) LIKE ? THEN 1"
                 "        WHEN lower(e.id) LIKE ? THEN 2"
+                # Options and variables are found by name; in a search for
+                # words they come after the entries that explain a subject.
+                "        WHEN e.category = 'parameter' OR e.id = 'INDEX_AZ' THEN 4"
                 "        ELSE 3 END,"
                 "   rank"
                 " LIMIT ?",
@@ -304,7 +380,8 @@ class Guide:
         try:
             rows = self.con.execute(
                 "SELECT e.* FROM entry_fts f JOIN entry e ON e.id=f.id"
-                " WHERE entry_fts MATCH ? ORDER BY rank LIMIT ?",
+                " WHERE entry_fts MATCH ? ORDER BY"
+                " (e.category = 'parameter' OR e.id = 'INDEX_AZ'), rank LIMIT ?",
                 (terms, limit),
             ).fetchall()
         except sqlite3.OperationalError:
@@ -312,7 +389,7 @@ class Guide:
         return [self._entry(r) for r in rows]
 
     def find(self, term: str) -> tuple[Optional[Entry], str]:
-        """Entry for a lookup term and how it matched: id, title, prefix or search.
+        """Entry for a lookup term and how it matched: id, title, alias, prefix or search.
 
         `E047` finds `SYNESIS_E047`; `chain` finds the CHAIN type before any
         entry that merely mentions chains.
@@ -320,7 +397,11 @@ class Guide:
         term = term.strip()
         if not term:
             return None, ""
+        # `synesis compile --strict` asks about the option.
+        option = term.split()[-1].split("=")[0]
         entry = self.get(term) or self.get(term.upper())
+        if entry is None and option.startswith("--"):
+            entry = self.get(option.lower())
         if entry:
             return entry, "id"
         row = self.con.execute(
@@ -331,9 +412,20 @@ class Guide:
         ).fetchone()
         if row:
             return self._entry(row), "title"
+        row = self.con.execute(
+            "SELECT e.* FROM alias a JOIN entry e ON e.id=a.id WHERE a.term=?",
+            (" ".join(term.lower().split()),),
+        ).fetchone()
+        if row:
+            return self._entry(row), "alias"
+        entry = self.get("--" + re.sub(r"[\s_]+", "-", term.lower()))
+        if entry:
+            return entry, "prefix"
         upper = term.upper().replace(" ", "_")
-        for prefix in ("SYNESIS_", "TYPE_", "BLOCK_", "MOD_", "GUIDE_", "CASE_", "ECO_"):
-            entry = self.get(prefix + upper)
+        for prefix in ("SYNESIS_", "TYPE_", "BLOCK_", "MOD_", "GUIDE_", "CASE_", "AGENT_",
+                       "REF_", "ECO_", "CLI_SYNESIS_", "CLI_CODER_", "CLI_GRAPH_"):
+            entry = self.get(prefix + upper.replace("-", "_") if prefix.startswith("CLI_")
+                             else prefix + upper)
             if entry:
                 return entry, "prefix"
         found = self.search(term, limit=1)

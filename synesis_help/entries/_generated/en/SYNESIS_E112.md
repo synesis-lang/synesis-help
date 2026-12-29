@@ -4,7 +4,8 @@ title: "SYNESIS_E112"
 category: diagnostic
 summary: "ONTOLOGY field `field_name` uses a name reserved in the JSON."
 severity: Error
-see_also: []
+aliases: [ReservedOntologyFieldName]
+see_also: [BLOCK_ONTOLOGY]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

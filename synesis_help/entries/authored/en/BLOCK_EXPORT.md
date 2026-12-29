@@ -5,6 +5,7 @@ category: block
 summary: "Declares the artifacts of the project (JSON, CSV, XLS, ALPACA, OKF, SKOS) and runs them with synesis export."
 syntax: "EXPORT <format> [<name>] OUTPUT \"<file>\" [<property> <value>] [MAP RELATIONS <relations> TO <role>] [MAP <fields> TO INSTRUCTION|INPUT|OUTPUT] END EXPORT"
 file: ".synp"
+aliases: [map, output, namespace, instruction, registry, skos, alpaca, okf, csv, xls, excel, fine-tuning, min_sources, generated_at, alias_label, language]
 see_also: [BLOCK_PROJECT, MOD_ROLE, BLOCK_ONTOLOGY, SYNESIS_E094, SYNESIS_E095, SYNESIS_E099, SYNESIS_E122, SYNESIS_E127, SYNESIS_E150, SYNESIS_E153, SYNESIS_E158, SYNESIS_E162, SYNESIS_E163, SYNESIS_I166, CASE_LITERATURE_REVIEW]
 source: authored
 order: 77

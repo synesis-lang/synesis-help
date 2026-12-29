@@ -4,6 +4,7 @@ title: "SYNESIS_I080"
 category: diagnostic
 summary: "External reference `researcher` (REFERS TO in field_name) — not materialized in isolation."
 severity: Information
+aliases: [ExternalReferenceDeclared]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

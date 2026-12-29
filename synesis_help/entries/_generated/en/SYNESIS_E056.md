@@ -4,6 +4,7 @@ title: "SYNESIS_E056"
 category: diagnostic
 summary: "RELATIONS declared in `field_name` (type TEXT) — RELATIONS is exclusive to CHAIN."
 severity: Error
+aliases: [RelationsOnNonChain]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

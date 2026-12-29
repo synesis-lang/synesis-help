@@ -4,6 +4,7 @@ title: "ROLE"
 category: modifier
 summary: "Declares the function of an ONTOLOGY field in the organizing principle: label, note, hierarchy or consolidation."
 syntax: "ROLE <LABEL|NOTE|HIERARCHY> <species> | ROLE USE"
+aliases: [use, label, note, hierarchy, synonym, synonyms, taxonomy, thesaurus, deprecated]
 see_also: [BLOCK_ONTOLOGY, BLOCK_FIELD, BLOCK_EXPORT, BLOCK_PHASE, SYNESIS_E104, SYNESIS_E107, SYNESIS_E110, SYNESIS_E118, SYNESIS_E145, SYNESIS_E148, CASE_TOPICAL_INDEX]
 source: authored
 order: 90

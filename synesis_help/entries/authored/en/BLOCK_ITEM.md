@@ -5,7 +5,7 @@ category: block
 summary: "Unit of occurrence: what was observed or recorded, always tied to a SOURCE."
 syntax: "ITEM @<bibref> <field>: <value> [<field>: <value>] END ITEM"
 file: ".syn"
-see_also: [BLOCK_SOURCE, BLOCK_ONTOLOGY, GUIDE_PRIMITIVES, MOD_BUNDLE, TYPE_CODE, TYPE_CHAIN, SYNESIS_E002, SYNESIS_E023]
+see_also: [BLOCK_SOURCE, BLOCK_ONTOLOGY, GUIDE_PRIMITIVES, MOD_BUNDLE, TYPE_CODE, TYPE_CHAIN, REF_WRITING, SYNESIS_E002, SYNESIS_E023]
 source: authored
 order: 60
 ---
@@ -45,10 +45,13 @@ chains, each with its own BUNDLE partners).
 
 - Every `ITEM` needs a `SOURCE` with the same `@bibref` (`SYNESIS_E002`).
 - An empty `ITEM` is an error (`SYNESIS_E023`).
-- Codes used must be defined in the ontology (`SYNESIS_E004`).
+- A code without an `ONTOLOGY` block is a warning: one summary line
+  (`SYNESIS_E090`), or one per occurrence with `--check-codes`
+  (`SYNESIS_E004`).
 - Fields required by the template must be present (`SYNESIS_E020`); forbidden
   ones, absent (`SYNESIS_E021`).
-- A long value can continue on the next lines, indented under the field.
+- A long value can continue on the next lines, indented more than the field
+  (`REF_WRITING`).
 
 ## Example
 

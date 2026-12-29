@@ -5,6 +5,7 @@ category: block
 summary: "Lists which fields are required, optional, forbidden or bundled in each scope."
 syntax: "<SCOPE> FIELDS [REQUIRED|OPTIONAL|FORBIDDEN|BUNDLE] <field>[, <field>] END <SCOPE> FIELDS"
 file: ".synt"
+aliases: [fields, required, optional, forbidden, source fields, item fields, ontology fields]
 see_also: [BLOCK_TEMPLATE, BLOCK_FIELD, MOD_BUNDLE, MOD_SCOPE, MOD_ON_BIBLIOGRAPHY, SYNESIS_E020, SYNESIS_E039, SYNESIS_E057]
 source: authored
 order: 30

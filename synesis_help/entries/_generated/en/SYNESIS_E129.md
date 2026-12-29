@@ -4,7 +4,8 @@ title: "SYNESIS_E129"
 category: diagnostic
 summary: "Derived label \"Label\" of `concept_a` matches `example`."
 severity: Warning
-see_also: []
+aliases: [DerivedLabelConflict]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

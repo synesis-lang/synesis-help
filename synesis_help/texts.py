@@ -9,7 +9,7 @@ the compiler. Agents translate for the researcher when needed.
 
 from __future__ import annotations
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 AUTHOR = "Christian Maciel De Britto"
 YEAR = "2026"
@@ -21,15 +21,19 @@ EPILOG = """\
 examples:
   synesis-help                              open the guide (TUI)
   synesis-help lookup CHAIN                 one entry in the terminal
+  synesis-help lookup --budget-tokens       which commands take an option
+  synesis-help lookup INDEX_AZ              every command, option and keyword
   synesis-help lookup E047 --format=json    one entry, JSON contract
   synesis-help search bundle status         full-text search
   synesis-help list --category case_study   what exists in a category
+  synesis-help export --llms <folder>       llms.txt and llms-full.txt
   synesis-help docs                         how to write and fix entries
   synesis-help credits                      authorship, license and how to cite
 
 for agents:
   use --format=json; exit codes are 0 found, 1 not found, 2 usage error;
   every answer carries help_version and synesis_version.
+  start with: synesis-help lookup AGENT_START
 
 in the guide:
   arrows  move / scroll            F2   cross-references
@@ -71,8 +75,8 @@ Fixing an existing text
        python tools/check_examples.py     examples still compile
        synesis-help build                 rewrites the index
 
-   The guide reads the compiled index, not the .md files.
-   WITHOUT `build`, YOUR EDIT DOES NOT SHOW.
+   The guide reads a compiled index, not the .md files. It notices that an
+   entry changed and rebuilds by itself; `build` forces it.
 
 
 Adding an entry
@@ -85,6 +89,7 @@ Create synesis_help/entries/authored/en/<ID>.md — the file name IS the `id`:
     category: modifier
     summary: "One sentence. It is what the index shows."
     syntax: "EXAMPLE <value> [OPTIONAL <n>]"
+    aliases: [other word, OTHER_KEYWORD]
     see_also: [BLOCK_FIELD, SYNESIS_E020]
     source: authored
     order: 50
@@ -112,13 +117,24 @@ overview to the detail — not alphabetical: "Where to start" must open the
 guide.
 
 Valid categories:
-  overview · block · field_type · modifier · linkage
-  case_study · ecosystem · diagnostic
+  overview · block · field_type · modifier · linkage · case_study
+  agent · reference · ecosystem · command · diagnostic
 
 The block, field_type, modifier and linkage categories REQUIRE `syntax` in the
 frontmatter and a "## Syntax" section in the body — the validator checks it.
 A case_study REQUIRES the sections "## Research question", "## Template",
 "## Annotation", "## Design decisions" and "## Adapt it".
+
+`aliases` are other words that `lookup` accepts for the entry: every keyword
+of the language must lead somewhere (a test checks it).
+
+Options (`--strict`), environment variables and the A–Z index have no file:
+they are derived from the CLI_* entries and from REF_ENVIRONMENT.
+
+Wrong and correct forms: write `Wrong (`SYNESIS_E033`):` or `Correct:`, an
+empty line and the code block. check_examples.py compiles both, in the
+project of AGENT_PITFALLS, and fails when the wrong one does not produce the
+code.
 
 `id` convention:
   BLOCK_    block               BLOCK_ONTOLOGY
@@ -126,6 +142,9 @@ A case_study REQUIRES the sections "## Research question", "## Template",
   MOD_      modifier            MOD_SCOPE
   GUIDE_    overview            GUIDE_START
   CASE_     case study          CASE_LITERATURE_REVIEW
+  AGENT_    for AI agents       AGENT_PITFALLS
+  REF_      reference           REF_EXIT_CODES
+  CLI_      command             CLI_SYNESIS_COMPILE (generated)
   (a diagnostic uses its own code: SYNESIS_E047)
 
 The `id` is the key to everything — cross-references, links and the JSON
@@ -140,7 +159,7 @@ next regeneration overwrites them, and CI flags it.
   The rule itself ............ in the compiler (synesis/)
   The error message .......... synesis/ast/results.py, in to_diagnostic()
   Type summary ............... tools/generate_entries.py, TYPE_SUMMARY dict
-  A module's help ............ the tool's own --help
+  A command's options ....... the tool's own --help
                                (tools/generate_ecosystem.py only captures it)
   Section labels ............. tools/generate_entries.py, L dict
 

@@ -4,6 +4,7 @@ title: "SYNESIS_E117"
 category: diagnostic
 summary: "`concept_a` points to itself in `field_name`."
 severity: Error
+aliases: [SelfReference]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

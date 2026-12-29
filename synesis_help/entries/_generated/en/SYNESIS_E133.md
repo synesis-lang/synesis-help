@@ -4,6 +4,7 @@ title: "SYNESIS_E133"
 category: diagnostic
 summary: "extraction: unknown property `PROPERTY`."
 severity: Error
+aliases: [UnknownPhaseProperty]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

@@ -35,6 +35,17 @@ FIELD example_quotation TYPE QUOTATION
 END FIELD
 ```
 
+## Value in the annotation
+
+The words of the source, copied. Quotation marks are optional and, when written, belong to the value:
+
+```synesis
+quote: the river rose without warning,
+    and nobody had told us
+```
+
+The compiler does not know whether the excerpt occurs in the source: `synesis-coder anchor` checks that.
+
 ## Properties
 
 | Property | Status | Error if violated |

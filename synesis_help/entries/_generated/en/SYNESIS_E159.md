@@ -4,6 +4,7 @@ title: "SYNESIS_E159"
 category: diagnostic
 summary: "No instruction (INSTRUCTION <text> or MAP <field> TO INSTRUCTION)."
 severity: Warning
+aliases: [AlpacaInstructionSource]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

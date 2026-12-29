@@ -4,6 +4,7 @@ title: "SYNESIS_E145"
 category: diagnostic
 summary: "`concept_a` uses itself in `field_name`."
 severity: Error
+aliases: [UseSelf]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

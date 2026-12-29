@@ -4,7 +4,8 @@ title: "SYNESIS_E125"
 category: diagnostic
 summary: "Relation `RELATION` mapped twice."
 severity: Warning
-see_also: []
+aliases: [RelationMappedTwice]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

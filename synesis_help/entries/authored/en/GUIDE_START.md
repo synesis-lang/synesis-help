@@ -3,7 +3,7 @@ id: GUIDE_START
 title: "Where to start"
 category: overview
 summary: "The four files of a Synesis project, the order to write them, and the first compile."
-see_also: [GUIDE_PRIMITIVES, GUIDE_FILES, BLOCK_PROJECT, BLOCK_TEMPLATE, BLOCK_ITEM, GUIDE_CASE_STUDIES]
+see_also: [GUIDE_PRIMITIVES, GUIDE_FILES, BLOCK_PROJECT, BLOCK_TEMPLATE, BLOCK_ITEM, REF_WRITING, GUIDE_PROBLEMS, GUIDE_CASE_STUDIES]
 source: authored
 order: 10
 ---
@@ -79,9 +79,17 @@ END ONTOLOGY
 
 ## Next step
 
-Run `synesis compile project.synp` in the project folder. Every reported
-problem has a code (`SYNESIS_E0NN`) with its own entry in this guide:
-`synesis-help lookup E047`.
+Run `synesis compile project.synp` in the project folder. Each reported
+problem says the file, the line and what is expected. Every one has an entry
+in this guide: search the words of the message
+(`synesis-help search required field missing`), or see `REF_DIAGNOSTICS`.
+
+To start from ready files, `synesis init` creates a small project in the
+current folder. Before writing much, read the writing rules (indentation,
+comments, names) in `REF_WRITING`.
+
+If something does not work: `GUIDE_PROBLEMS`. To find a command, an option or
+a keyword by name: `INDEX_AZ`.
 
 To see complete projects built for real research designs, open
 `GUIDE_CASE_STUDIES`.

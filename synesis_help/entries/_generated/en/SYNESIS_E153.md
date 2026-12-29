@@ -4,6 +4,7 @@ title: "SYNESIS_E153"
 category: diagnostic
 summary: "Published IRI without a block `https://example.org/id/concept/concept_a`."
 severity: Warning
+aliases: [PublishedIriWithoutBlock]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

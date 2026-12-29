@@ -4,7 +4,8 @@ title: "SYNESIS_E103"
 category: diagnostic
 summary: "Concepts `name_a` and `name_b` collide (same identity after Unicode normalization)."
 severity: Error
-see_also: []
+aliases: [IdentityCollision]
+see_also: [BLOCK_ONTOLOGY, REF_WRITING]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

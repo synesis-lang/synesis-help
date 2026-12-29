@@ -4,6 +4,7 @@ title: "SYNESIS_E002"
 category: diagnostic
 summary: "ITEM `@author2024` has no matching SOURCE in this file."
 severity: Error
+aliases: [OrphanItem]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

@@ -4,6 +4,7 @@ title: "SYNESIS_E165"
 category: diagnostic
 summary: "Target `TARGET` not accepted (INSTRUCTION, INPUT, OUTPUT)."
 severity: Warning
+aliases: [AlpacaMapTarget]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

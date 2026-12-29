@@ -4,7 +4,8 @@ title: "SYNESIS_E102"
 category: diagnostic
 summary: "`field_name`: empty item in the list."
 severity: Error
-see_also: []
+aliases: [InvalidValueForm]
+see_also: [REF_WRITING]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

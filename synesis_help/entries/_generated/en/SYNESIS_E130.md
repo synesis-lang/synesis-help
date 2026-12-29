@@ -4,7 +4,8 @@ title: "SYNESIS_E130"
 category: diagnostic
 summary: "\"Label\" is both preferred and alternative in `concept_a`."
 severity: Warning
-see_also: []
+aliases: [DerivedLabelOverlap]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

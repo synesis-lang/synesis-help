@@ -4,7 +4,8 @@ title: "SYNESIS_E121"
 category: diagnostic
 summary: "`concept_a`: hierarchy by the name `field_name` (deprecated route)."
 severity: Warning
-see_also: []
+aliases: [DeprecatedNameBasedHierarchy]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

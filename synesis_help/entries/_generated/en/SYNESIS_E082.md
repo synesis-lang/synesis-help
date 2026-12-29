@@ -4,6 +4,7 @@ title: "SYNESIS_E082"
 category: diagnostic
 summary: "Tipos divergentes na entidade `researcher`: `member_a` TYPE TEXT vs `member_b` TYPE CODE."
 severity: Error
+aliases: [TypeMismatchInLinkage]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

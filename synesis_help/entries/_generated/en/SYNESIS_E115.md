@@ -4,6 +4,7 @@ title: "SYNESIS_E115"
 category: diagnostic
 summary: "Label `term` on two concepts: `example` and `concept_a`."
 severity: Error
+aliases: [AmbiguousLabel]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

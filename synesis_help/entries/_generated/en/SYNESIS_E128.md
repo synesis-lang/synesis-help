@@ -4,7 +4,8 @@ title: "SYNESIS_E128"
 category: diagnostic
 summary: "Invalid LANGUAGE `value`."
 severity: Warning
-see_also: []
+aliases: [InvalidLanguageTag]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

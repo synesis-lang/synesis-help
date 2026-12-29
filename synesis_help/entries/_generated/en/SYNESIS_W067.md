@@ -4,6 +4,7 @@ title: "SYNESIS_W067"
 category: diagnostic
 summary: "MODIFIED `example` e anterior a CREATED `example` no METADATA."
 severity: Warning
+aliases: [ModifiedBeforeCreated]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

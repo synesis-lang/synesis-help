@@ -4,6 +4,7 @@ title: "SYNESIS_E063"
 category: diagnostic
 summary: "References file `file.syn` declared in the project was not found."
 severity: Error
+aliases: [MissingBibliographyFile]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

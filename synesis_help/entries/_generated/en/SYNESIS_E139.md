@@ -4,6 +4,7 @@ title: "SYNESIS_E139"
 category: diagnostic
 summary: "extraction: INPUT `field_name` only produced by a later phase."
 severity: Warning
+aliases: [InputNotAvailable]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

@@ -4,7 +4,8 @@ title: "SYNESIS_E134"
 category: diagnostic
 summary: "extraction: repeated property `PROPERTY`."
 severity: Error
-see_also: []
+aliases: [DuplicatePhaseProperty]
+see_also: [BLOCK_PHASE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

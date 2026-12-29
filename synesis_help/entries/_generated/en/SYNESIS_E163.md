@@ -4,6 +4,7 @@ title: "SYNESIS_E163"
 category: diagnostic
 summary: "Fields from 0 bundles; use fields of one BUNDLE."
 severity: Warning
+aliases: [AlpacaMultipleBundles]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

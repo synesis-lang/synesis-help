@@ -4,7 +4,8 @@ title: "SYNESIS_E135"
 category: diagnostic
 summary: "extraction: `PROPERTY` without fields."
 severity: Error
-see_also: []
+aliases: [EmptyPhaseList]
+see_also: [BLOCK_PHASE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

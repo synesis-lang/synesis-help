@@ -4,6 +4,7 @@ title: "ON BIBLIOGRAPHY / ON DATASET"
 category: modifier
 summary: "A field whose value comes from the .bib or from a TOML record, not from the annotation."
 syntax: "<REQUIRED|OPTIONAL> <field> ON BIBLIOGRAPHY | <REQUIRED|OPTIONAL> <field> ON DATASET \"<path.in.record>\""
+aliases: [on, on bibliography, on dataset, bibliography, bib, bibtex, toml]
 see_also: [BLOCK_SOURCE, BLOCK_FIELDS_SPEC, MOD_INCLUDE, MOD_IDENTIFIES, SYNESIS_E079, SYNESIS_E085, CASE_NEWS_FRAMING, CASE_PASSAGE_LEXICON]
 source: authored
 order: 50

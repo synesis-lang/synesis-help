@@ -4,6 +4,7 @@ title: "SYNESIS_E095"
 category: diagnostic
 summary: "Unknown property `PROPERTY` (accepted: )."
 severity: Warning
+aliases: [UnknownExportProperty]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

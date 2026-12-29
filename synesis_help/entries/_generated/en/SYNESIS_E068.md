@@ -4,6 +4,7 @@ title: "SYNESIS_E068"
 category: diagnostic
 summary: "Concept `concept_a` duplicated in a.syn and b.syn."
 severity: Error
+aliases: [DuplicateOntologyConcept]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

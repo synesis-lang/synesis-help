@@ -4,6 +4,7 @@ title: "SYNESIS_E073"
 category: diagnostic
 summary: "Annotations file `file.syn` declared in the project was not found."
 severity: Error
+aliases: [MissingAnnotationsFile]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

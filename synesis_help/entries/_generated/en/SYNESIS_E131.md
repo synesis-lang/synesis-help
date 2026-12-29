@@ -4,7 +4,8 @@ title: "SYNESIS_E131"
 category: diagnostic
 summary: "Repeated IRI `https://example.org/id/concept/concept_a`."
 severity: Warning
-see_also: []
+aliases: [IriCollision]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

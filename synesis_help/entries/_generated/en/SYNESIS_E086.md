@@ -4,6 +4,7 @@ title: "SYNESIS_E086"
 category: diagnostic
 summary: "VALUES declared in `field_name` (type TEXT) — VALUES is exclusive to ORDERED/ENUMERATED."
 severity: Error
+aliases: [ValuesOnNonEnumerable]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

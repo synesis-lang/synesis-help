@@ -4,6 +4,7 @@ title: "SYNESIS_E158"
 category: diagnostic
 summary: "Missing `MAP <fields> TO OUTPUT`."
 severity: Warning
+aliases: [AlpacaOutputMapMissing]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

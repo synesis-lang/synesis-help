@@ -4,6 +4,7 @@ title: "SYNESIS_E094"
 category: diagnostic
 summary: "Unknown format `FORMAT`."
 severity: Warning
+aliases: [UnknownExportFormat]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

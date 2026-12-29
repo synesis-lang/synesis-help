@@ -4,7 +4,8 @@ title: "SYNESIS_E119"
 category: diagnostic
 summary: "`child_concept` -> `parent_concept` in two species (example, example)."
 severity: Error
-see_also: []
+aliases: [DuplicateHierarchySpecies]
+see_also: [MOD_ROLE]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

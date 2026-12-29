@@ -195,7 +195,7 @@ def test_cli_documents_itself(capsys) -> None:
 
     assert main(["docs"]) == 0
     out = capsys.readouterr().out
-    assert "authored/en" in out and "WITHOUT `build`" in out
+    assert "authored/en" in out and "`build` forces it" in out
 
     assert main(["credits"]) == 0
     out = capsys.readouterr().out

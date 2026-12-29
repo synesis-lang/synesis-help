@@ -4,6 +4,7 @@ title: "SYNESIS_E104"
 category: diagnostic
 summary: "Unknown role `HIERARCHY KIND` in the field `field_name`."
 severity: Error
+aliases: [UnknownRole]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

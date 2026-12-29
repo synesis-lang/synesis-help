@@ -4,6 +4,7 @@ title: "SYNESIS_E088"
 category: diagnostic
 summary: "`field_name: Label` — in ORDERED write the index (2); the label is display only."
 severity: Error
+aliases: [OrderedValueAsLabel]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

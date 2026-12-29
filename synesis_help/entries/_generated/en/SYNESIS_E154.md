@@ -4,7 +4,8 @@ title: "SYNESIS_E154"
 category: diagnostic
 summary: "SKOS integrity condition (2)."
 severity: Error
-see_also: []
+aliases: [SkosIntegrityViolation]
+see_also: [BLOCK_EXPORT]
 source: generated
 requires_synesis: ">=0.19.0"
 ---

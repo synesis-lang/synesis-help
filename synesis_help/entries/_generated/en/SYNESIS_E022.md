@@ -4,6 +4,7 @@ title: "SYNESIS_E022"
 category: diagnostic
 summary: "Unknown field `field_name` in ITEM block."
 severity: Error
+aliases: [UnknownFieldName]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"

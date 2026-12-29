@@ -4,6 +4,7 @@ title: "SYNESIS_E055"
 category: diagnostic
 summary: "ARITY declared in `field_name` (type TEXT) — ARITY is exclusive to CHAIN."
 severity: Error
+aliases: [ArityOnNonChain]
 see_also: []
 source: generated
 requires_synesis: ">=0.19.0"
