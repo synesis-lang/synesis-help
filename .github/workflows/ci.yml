@@ -14,8 +14,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ['3.10', '3.11', '3.12']
+        # macOS so com um Python: a fila por essas maquinas chega a 15 min e o
+        # GitHub desiste do job, o que na tag impede a publicacao.
+        include:
+          - os: macos-latest
+            python-version: '3.12'
 
     steps:
     - name: Checkout code
