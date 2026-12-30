@@ -185,3 +185,4 @@ De Britto, C. M. (2026). *synesis-help: reference guide to the Synesis
 language* (version 0.6.0) [Software]. https://github.com/synesis-lang/synesis-help
 
 See [CITATION.cff](CITATION.cff); GitHub reads it and offers the citation.
+
